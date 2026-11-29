@@ -134,11 +134,27 @@ body.light-mode .theme-toggle {
    SPRACHKENNTNISSE LIGHT MODE
 ========================= */
 
-body.light-mode .language-header {
-    color: #222222;
+/* Sprachname */
+body.light-mode .language-section .language-header span:first-child {
+    color: #222222 !important;
 }
 
-/* Prozentzahlen bleiben blau */
-body.light-mode .language-header span:last-child {
-    color: #7c9cff;
+/* Prozentzahl */
+body.light-mode .language-section .language-header span:last-child {
+    color: #7c9cff !important;
+}
+
+/* Titel Sprachkenntnisse */
+body.light-mode .language-section h2 {
+    color: #222222 !important;
+}
+
+/* Hintergrund des Balkens */
+body.light-mode .language-bar {
+    background-color: #dddddd !important;
+}
+
+/* Blauer Fortschrittsbalken */
+body.light-mode .language-progress {
+    background-color: #7c9cff !important;
 }
