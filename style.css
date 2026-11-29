@@ -19,6 +19,7 @@ body {
     padding: 40px;
 }
 
+
 /* =========================
    GESAMTER CONTAINER
 ========================= */
@@ -34,6 +35,7 @@ body {
 
     gap: 40px;
 }
+
 
 /* =========================
    SIDEBAR
@@ -53,6 +55,7 @@ body {
     height: fit-content;
 }
 
+
 /* Profilbild */
 
 .profile-image img {
@@ -66,6 +69,7 @@ body {
     margin-bottom: 20px;
 }
 
+
 /* Name */
 
 .sidebar h1 {
@@ -73,6 +77,7 @@ body {
 
     margin-bottom: 10px;
 }
+
 
 /* Beruf */
 
@@ -83,6 +88,7 @@ body {
 
     line-height: 1.5;
 }
+
 
 /* Informationen */
 
@@ -100,17 +106,21 @@ body {
     color: #cccccc;
 }
 
+
 /* Links */
 
 .profile-info a {
     color: #ffffff;
 
     text-decoration: none;
+
+    transition: 0.3s;
 }
 
 .profile-info a:hover {
     color: #7c9cff;
 }
+
 
 /* =========================
    HAUPTBEREICH
@@ -126,6 +136,7 @@ body {
     padding: 40px;
 }
 
+
 /* =========================
    NAVIGATION
 ========================= */
@@ -134,6 +145,7 @@ body {
     display: flex;
 
     justify-content: flex-end;
+    align-items: center;
 
     gap: 30px;
 
@@ -154,6 +166,7 @@ body {
     color: #7c9cff;
 }
 
+
 /* =========================
    ABOUT
 ========================= */
@@ -164,6 +177,7 @@ body {
 
     margin-bottom: 10px;
 }
+
 
 /* Kleine Linie unter Titel */
 
@@ -179,7 +193,8 @@ body {
     margin-bottom: 25px;
 }
 
-/* Text */
+
+/* Über-mich-Text */
 
 .about p {
     color: #c5c5c5;
@@ -191,45 +206,57 @@ body {
     max-width: 750px;
 }
 
+
 /* =========================
-   WHAT I'M DOING
+   MEINE TÄTIGKEITEN
 ========================= */
 
 .what-i-do {
     margin-top: 50px;
 }
 
-/* Karten nebeneinander */
+.what-i-do h2 {
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   2 x 2 KARTEN GRID
+========================= */
 
 .cards {
     display: grid;
 
     grid-template-columns: repeat(2, 1fr);
 
-    gap: 25px;
-
-    margin-top: 25px;
+    gap: 22px;
 }
 
-/* Einzelne Karte */
+
+/* =========================
+   EINZELNE KARTE
+========================= */
 
 .card {
-    background-color: #252525;
+    background-color: #22252b;
 
-    border: 1px solid #3a3a3a;
+    border: 1px solid #3e4b61;
 
-    border-radius: 15px;
+    border-radius: 16px;
 
-    padding: 25px;
+    padding: 28px;
+
+    min-height: 170px;
 
     display: flex;
 
-    align-items: center;
+    align-items: flex-start;
 
-    gap: 20px;
+    gap: 22px;
 
     transition: 0.3s;
 }
+
 
 /* Hover Effekt */
 
@@ -237,35 +264,93 @@ body {
     transform: translateY(-5px);
 
     border-color: #7c9cff;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
-/* Icon */
+
+/* =========================
+   ICON BOX
+========================= */
 
 .card-icon {
-    font-size: 40px;
+    width: 64px;
+    height: 64px;
+
+    min-width: 64px;
+
+    background-color: #1c3767;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
 }
+
+
+/* SVG Icon */
+
+.card-icon svg {
+    width: 34px;
+    height: 34px;
+
+    fill: none;
+
+    stroke: #8ab4ff;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* =========================
+   KARTENINHALT
+========================= */
+
+.card-content {
+    flex: 1;
+}
+
 
 /* Kartentitel */
 
 .card h3 {
+    color: white;
+
     font-size: 21px;
 
-    margin-bottom: 8px;
+    margin: 2px 0 10px 0;
 }
+
 
 /* Kartentext */
 
 .card p {
-    color: #aaaaaa;
+    color: #c3c8d0;
 
-    line-height: 1.5;
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    margin: 0;
 }
+
 
 /* =========================
    TABLET
 ========================= */
 
 @media (max-width: 900px) {
+
+    body {
+        padding: 25px;
+    }
 
     .portfolio-container {
         grid-template-columns: 1fr;
@@ -275,7 +360,25 @@ body {
         width: 100%;
     }
 
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
+
+
+/* =========================
+   KLEINES TABLET
+========================= */
+
+@media (max-width: 750px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 
 /* =========================
    HANDY
@@ -287,9 +390,13 @@ body {
         padding: 15px;
     }
 
+
     .main-content {
         padding: 25px;
     }
+
+
+    /* Navigation */
 
     .navbar {
         flex-wrap: wrap;
@@ -301,13 +408,64 @@ body {
         margin-bottom: 40px;
     }
 
-    .cards {
-        grid-template-columns: 1fr;
-    }
+
+    /* Überschriften */
 
     .about h2,
     .what-i-do h2 {
         font-size: 27px;
+    }
+
+
+    /* Karten */
+
+    .cards {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+
+    .card {
+        padding: 20px;
+
+        gap: 16px;
+
+        min-height: auto;
+    }
+
+
+    /* Icon */
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+
+        min-width: 52px;
+
+        border-radius: 12px;
+    }
+
+
+    .card-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+
+    /* Kartentext */
+
+    .card h3 {
+        font-size: 19px;
+
+        margin-bottom: 8px;
+    }
+
+
+    .card p {
+        font-size: 14px;
+
+        line-height: 1.5;
     }
 
 }
