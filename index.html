@@ -1,98 +1,311 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mein Portfolio</title>
-    
+
+    <!-- Allgemeines Design -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Dark- / Light-Mode -->
     <link rel="stylesheet" href="theme.css">
-    
+
 </head>
 
 <body>
+
     <div class="portfolio-container">
-        
-        <!--LINKE SEITE-->
+
+        <!-- =========================
+             LINKE SEITE
+        ========================== -->
+
         <aside class="sidebar">
 
-        <div class="profile-image">
-            <img src="XXXXXX">
-        </div>
-        <h1>Erdi Qosi</h1>
-
-    <p class="profession">
-        Sachbearbeiter
-    </p>
-
-    <div class="profile-info">
-        <p>Thun, Schweiz</p>
-        <p>Albanisch / Deutsch / Englisch / Französisch</p>
-        <p>
-            <a href="https://github.com/erdiq" target="_blank">GitHub</a>
-        </p>
-        <p>
-            <a href="mailto:erdiqosi@gmail.com">E-Mail</a>
-        </p>
-    </div>
-</aside>
-
-<!--RECHTE SEITE-->
-<main class="main-content">
-
-<!--NAVIGATION-->
-<nav class="navbar">
-
-    <a href="index.html">Über mich</a>
-    <a href="resume.html">Werdegang</a>
-    <a href="skills.html">Kenntnisse</a>
-    <a href="contact.html">Kontakt</a>
-
-    <button id="theme-toggle" class="theme-toggle">
-        ☀️
-    </button>
-
-</nav> 
-
-<!--ABOUT ME-->
-<section class="about">
-    <h2>Über mich</h2>
-    <div class="title-line"></div>
-    <p>
-        Hallo, ich bin Erdi Qosi. Ich interessiere mich besonders für die Verbindung zwischen Wirtschaft und Informatik. Aktuell studiere ich berufsbegleitend Digital Business & AI an der Berner Fachhochschule. Neben meinem Studium sammle ich wertvolle Berufserfahrung und entwickle meine fachlichen sowie persönlichen Fähigkeiten kontinuierlich weiter.
-    </p>
-</section>
-
-<!--WHAT I'M DOING-->
-<section class="what-i-do">
-    <h2>Meine Tätigkeiten</h2>
-    <div class="cards">
-        <!--CARD 1-->
-        <div class="card">
-            <div class="card-icon">
+            <div class="profile-image">
+                <img src="XXXXXX" alt="Profilbild von Erdi Qosi">
             </div>
-            <div>
-                <h3>Student</h3>
+
+            <h1>Erdi Qosi</h1>
+
+            <p class="profession">
+                Sachbearbeiter
+            </p>
+
+            <div class="profile-info">
+
+                <p>Thun, Schweiz</p>
+
                 <p>
-                    Ich studiere Digital Business & AI mit der Vertiefung Projektmanagement an der Berner Fachhochschule. Im Studium beschäftige ich mich mit Themen wie künstlicher Intelligenz, Wirtschaft, Softwareentwicklung und Projektmanagement. Besonders interessiert mich, wie moderne Technologien eingesetzt werden können, um Geschäftsprozesse zu optimieren und innovative digitale Lösungen zu entwickeln.
+                    Albanisch / Deutsch / Englisch / Französisch
                 </p>
-            </div>
-        </div>
-        <!--CARD 2-->
-        <div class="card">
-            <div class="card-icon">
-            </div>
-            <div>
-                <h3>Beruf</h3>
+
                 <p>
-                    Aktuell arbeite ich in der Kursadministration der Palliativakademie in Bern. Zu meinen Aufgaben gehören die Planung, Organisation und administrative Betreuung von Weiterbildungen und Kursen. Dabei übernehme ich Verantwortung, koordiniere verschiedene Abläufe und stehe im Austausch mit unterschiedlichen Anspruchsgruppen.
+                    <a href="https://github.com/erdiq" target="_blank">
+                        GitHub
+                    </a>
                 </p>
+
+                <p>
+                    <a href="mailto:erdiqosi@gmail.com">
+                        E-Mail
+                    </a>
+                </p>
+
             </div>
-        </div>
+
+        </aside>
+
+        <!-- =========================
+             RECHTE SEITE
+        ========================== -->
+
+        <main class="main-content">
+
+            <!-- =========================
+                 NAVIGATION
+            ========================== -->
+
+            <nav class="navbar">
+
+                <a href="index.html">Über mich</a>
+
+                <a href="resume.html">Werdegang</a>
+
+                <a href="skills.html">Kenntnisse</a>
+
+                <a href="contact.html">Kontakt</a>
+
+
+                <!-- Dark / Light Mode -->
+
+                <button id="theme-toggle" class="theme-toggle">
+                    ☀️
+                </button>
+
+            </nav>
+
+
+
+            <!-- =========================
+                 ÜBER MICH
+            ========================== -->
+
+            <section class="about">
+
+                <h2>Über mich</h2>
+
+                <div class="title-line"></div>
+
+
+                <p>
+                    Hallo, ich bin Erdi Qosi. Ich interessiere mich besonders für die Verbindung zwischen Wirtschaft und Informatik. Aktuell studiere ich berufsbegleitend Digital Business & AI an der Berner Fachhochschule. Neben meinem Studium sammle ich wertvolle Berufserfahrung und entwickle meine fachlichen sowie persönlichen Fähigkeiten kontinuierlich weiter.
+                </p>
+
+            </section>
+
+            <!-- =========================
+                 MEINE TÄTIGKEITEN
+            ========================== -->
+
+            <section class="what-i-do">
+
+                <h2>Meine Tätigkeiten</h2>
+
+                <div class="cards">
+
+                    <!-- =========================
+                         STUDIUM
+                    ========================== -->
+
+                    <div class="card">
+
+
+                        <div class="card-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="M2 10L12 5L22 10L12 15L2 10Z"></path>
+
+                                <path d="M6 12V17C9 20 15 20 18 17V12"></path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <h3>Studium</h3>
+
+                            <p>
+                                Digital Business & AI an der Berner
+                                Fachhochschule mit Vertiefung Projektmanagement.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         BERUF
+                    ========================== -->
+
+                    <div class="card">
+
+
+                        <div class="card-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="4"
+                                    y="7"
+                                    width="16"
+                                    height="13"
+                                    rx="2">
+                                </rect>
+
+                                <path
+                                    d="M9 7V5C9 4 10 3 11 3H13C14 3 15 4 15 5V7">
+                                </path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <h3>Beruf</h3>
+
+                            <p>
+                                Kursadministration an der Palliativakademie Bern
+                                mit Fokus auf Planung und Organisation.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         WEB & IT
+                    ========================== -->
+
+                    <div class="card">
+
+
+                        <div class="card-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="4"
+                                    y="4"
+                                    width="16"
+                                    height="12"
+                                    rx="2">
+                                </rect>
+
+                                <path d="M2 20H22"></path>
+
+                                <path d="M8 16L7 20"></path>
+
+                                <path d="M16 16L17 20"></path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <h3>Web & IT</h3>
+
+                            <p>
+                                Erste Erfahrung mit HTML, CSS, JavaScript,
+                                Python und Vue.js.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         AI & DIGITALISIERUNG
+                    ========================== -->
+
+                    <div class="card">
+
+
+                        <div class="card-icon">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <rect
+                                    x="5"
+                                    y="7"
+                                    width="14"
+                                    height="11"
+                                    rx="3">
+                                </rect>
+
+                                <path d="M12 3V7"></path>
+
+                                <circle cx="9" cy="12" r="1"></circle>
+
+                                <circle cx="15" cy="12" r="1"></circle>
+
+                                <path d="M9 15H15"></path>
+
+                                <path d="M2 11H5"></path>
+
+                                <path d="M19 11H22"></path>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <h3>AI & Digitalisierung</h3>
+
+                            <p>
+                                Interesse an künstlicher Intelligenz,
+                                digitalen Prozessen und innovativen Lösungen.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+        </main>
+
     </div>
-</section>
-</main>
-</div>
-<script src="theme.js"></script>
+
+
+    <!-- Dark- / Light-Mode JavaScript -->
+
+    <script src="theme.js"></script>
+
+
 </body>
+
 </html>
