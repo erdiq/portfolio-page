@@ -129,3 +129,16 @@ body.light-mode .theme-toggle {
     color: #222222;
     border-color: #cccccc;
 }
+
+/* =========================
+   SPRACHKENNTNISSE LIGHT MODE
+========================= */
+
+body.light-mode .language-header {
+    color: #222222;
+}
+
+/* Prozentzahlen bleiben blau */
+body.light-mode .language-header span:last-child {
+    color: #7c9cff;
+}
