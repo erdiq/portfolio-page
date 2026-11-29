@@ -297,3 +297,28 @@
     .language-bar {
         height: 8px;
     }
+
+body.light-mode .language-header {
+    color: #222222 !important;
+}
+
+body.light-mode .language-header span:first-child {
+    color: #222222 !important;
+}
+
+body.light-mode .language-header span:last-child {
+    color: #7c9cff !important;
+}
+
+body.light-mode .language-section h2 {
+    color: #222222 !important;
+}
+
+body.light-mode .language-bar {
+    background-color: #dddddd !important;
+}
+
+body.light-mode .language-progress {
+    background-color: #7c9cff !important;
+}
+   
