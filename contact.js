@@ -75,4 +75,94 @@ async function loadWeather() {
 }
 
 
-loadWeather();
+async function loadTransport() {
+
+    const transportURL =
+        "https://transport.opendata.ch/v1/stationboard" +
+        "?station=Thun" +
+        "&limit=3";
+
+    try {
+
+        const response = await fetch(transportURL);
+
+        if (!response.ok) {
+            throw new Error("ÖV-Daten konnten nicht geladen werden.");
+        }
+
+        const data = await response.json();
+
+        const transportContainer =
+            document.getElementById("transport-data");
+
+        transportContainer.innerHTML = "";
+
+        data.stationboard
+            .slice(0, 3)
+            .forEach(connection => {
+
+                const departure =
+                    new Date(connection.stop.departure);
+
+                const departureTime =
+                    departure.toLocaleTimeString("de-CH", {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    });
+
+                const platform =
+                    connection.stop.platform || "–";
+
+                const item =
+                    document.createElement("div");
+
+                item.classList.add("transport-item");
+
+                const title =
+                    document.createElement("div");
+
+                title.classList.add("transport-title");
+
+                title.textContent =
+                    connection.name + " → " + connection.to;
+
+                const details =
+                    document.createElement("div");
+
+                details.classList.add("transport-details");
+
+                details.textContent =
+                    "Abfahrt: " +
+                    departureTime +
+                    " | Gleis: " +
+                    platform;
+
+                item.appendChild(title);
+                item.appendChild(details);
+
+                transportContainer.appendChild(item);
+
+            });
+
+    } catch (error) {
+
+        document.getElementById("transport-data").textContent =
+            "ÖV-Daten konnten nicht geladen werden.";
+
+        console.error(error);
+    }
+
+}
+
+
+async function loadLiveData() {
+
+    await Promise.all([
+        loadWeather(),
+        loadTransport()
+    ]);
+
+}
+
+
+loadLiveData();
