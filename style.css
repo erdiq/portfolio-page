@@ -59,21 +59,20 @@ body {
 /* =========================
    PROFILBILD
 ========================= */
-.profile-image {
-    margin-top: 15px;
-}
 
 .profile-image img {
     width: 140px;
     height: 140px;
 
     object-fit: cover;
+    object-position: center 35%;
 
     border-radius: 20px;
 
     margin-bottom: 20px;
 }
 
+object-position: center 35%;
 
 /* =========================
    NAME
