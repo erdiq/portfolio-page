@@ -124,7 +124,10 @@ async function loadTransport() {
                 title.classList.add("transport-title");
 
                 title.textContent =
-                    connection.name + " → " + connection.to;
+                    connection.category + " " +
+                    connection.number +
+                    " → " +
+                    connection.to;
 
                 const details =
                     document.createElement("div");
