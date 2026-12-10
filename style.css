@@ -59,6 +59,9 @@ body {
 /* =========================
    PROFILBILD
 ========================= */
+.profile-image {
+    margin-top: 15px;
+}
 
 .profile-image img {
     width: 140px;
