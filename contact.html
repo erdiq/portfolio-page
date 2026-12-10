@@ -40,7 +40,9 @@
             </p>
 
 
-            <!-- PROFIL-INFORMATIONEN -->
+            <!-- =========================
+                 PROFIL-INFORMATIONEN
+            ========================== -->
 
             <div class="profile-info">
 
@@ -322,6 +324,59 @@
                 </div>
 
 
+
+                <!-- =========================
+                     AKTUELLE INFORMATIONEN
+                ========================== -->
+
+                <section class="live-info">
+
+                    <h3>Aktuelle Informationen</h3>
+
+
+                    <div class="live-grid">
+
+
+                        <!-- =========================
+                             WETTER
+                        ========================== -->
+
+                        <div class="live-card">
+
+                            <h4>🌤 Wetter in Thun</h4>
+
+                            <p id="weather-temperature">
+                                Wetter wird geladen...
+                            </p>
+
+                            <p id="weather-description"></p>
+
+                            <p id="weather-wind"></p>
+
+                        </div>
+
+
+
+                        <!-- =========================
+                             ÖV
+                        ========================== -->
+
+                        <div class="live-card">
+
+                            <h4>🚆 ÖV ab Thun</h4>
+
+                            <div id="transport-data">
+                                Abfahrten werden geladen...
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
             </section>
 
 
@@ -335,13 +390,16 @@
          JAVASCRIPT
     ========================== -->
 
-    <!-- Formular -->
+
+    <!-- Formular / API -->
     <script src="js/contact.js"></script>
 
 
     <!-- Leaflet -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+
+    <!-- Karte -->
     <script>
 
         const map = L.map('map').setView([46.758, 7.628], 13);
