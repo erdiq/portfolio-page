@@ -177,6 +177,8 @@
     }
 
 }
+
+
 /* =========================
    STANDORT / KARTE
 ========================= */
@@ -205,12 +207,173 @@
 }
 
 
-/* SMARTPHONE */
+/* =========================
+   AKTUELLE INFORMATIONEN
+========================= */
+
+.live-info {
+    margin-top: 45px;
+}
+
+.live-info h3 {
+    font-size: 24px;
+
+    margin-bottom: 20px;
+}
+
+
+/* Wetter und ÖV nebeneinander */
+
+.live-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* Einzelne Karte */
+
+.live-card {
+    background-color: #252525;
+
+    border: 1px solid #3a3a3a;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    min-height: 170px;
+
+    transition: 0.3s;
+}
+
+
+/* Hover */
+
+.live-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #7c9cff;
+}
+
+
+/* Titel */
+
+.live-card h4 {
+    font-size: 19px;
+
+    margin-bottom: 18px;
+
+    color: #ffffff;
+}
+
+
+/* Wettertexte */
+
+.live-card p {
+    color: #cccccc;
+
+    margin-bottom: 8px;
+
+    line-height: 1.5;
+}
+
+
+/* Temperatur hervorheben */
+
+#weather-temperature {
+    font-size: 28px;
+
+    font-weight: bold;
+
+    color: #ffffff;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   ÖV DATEN
+========================= */
+
+.transport-item {
+    padding: 12px 0;
+
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.transport-item:first-child {
+    padding-top: 0;
+}
+
+.transport-item:last-child {
+    border-bottom: none;
+
+    padding-bottom: 0;
+}
+
+
+/* Zug / Bus + Ziel */
+
+.transport-title {
+    color: #ffffff;
+
+    font-weight: bold;
+
+    line-height: 1.4;
+}
+
+
+/* Abfahrtszeit und Gleis */
+
+.transport-details {
+    color: #aaaaaa;
+
+    font-size: 14px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================
+   SMARTPHONE
+========================= */
 
 @media (max-width: 600px) {
 
     #map {
         height: 250px;
+    }
+
+
+    .live-info {
+        margin-top: 35px;
+    }
+
+
+    .live-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+
+    .live-card {
+        padding: 20px;
+
+        min-height: auto;
+    }
+
+
+    .live-card h4 {
+        font-size: 18px;
+    }
+
+
+    #weather-temperature {
+        font-size: 25px;
     }
 
 }
