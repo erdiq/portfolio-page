@@ -10,55 +10,186 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="resume.css">
     <link rel="stylesheet" href="theme.css">
-    
+
 </head>
 
 <body>
 
     <div class="portfolio-container">
 
-        <!--LINKE SEITE-->
+        <!-- =========================
+             LINKE SEITE
+        ========================== -->
+
         <aside class="sidebar">
 
-        <div class="profile-image">
-            <img src="XXXXXX">
-        </div>
-        <h1>Erdi Qosi</h1>
+            <div class="profile-image">
+                <img src="images/EQ.jpg" alt="Profilbild von Erdi Qosi">
+            </div>
 
-    <p class="profession">
-        Sachbearbeiter
-    </p>
+            <h1>Erdi Qosi</h1>
 
-    <div class="profile-info">
-        <p>Thun, Schweiz</p>
-        <p>Deutsch / Englisch / Französisch</p>
-        <p>
-            <a href="https://github.com/erdiq" target="_blank">GitHub</a>
-        </p>
-        <p>
-            <a href="mailto:erdiqosi@gmail.com">E-Mail</a>
-        </p>
-    </div>
-</aside>
+            <p class="profession">
+                Sachbearbeiter
+            </p>
 
-        <!-- RECHTE SEITE -->
+
+            <!-- PROFIL-INFORMATIONEN -->
+
+            <div class="profile-info">
+
+
+                <!-- ORT -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="M12 21C12 21 19 15 19 9A7 7 0 1 0 5 9C5 15 12 21 12 21Z"></path>
+
+                            <circle cx="12" cy="9" r="2"></circle>
+
+                        </svg>
+
+                    </div>
+
+                    <span>Thun, Schweiz</span>
+
+                </div>
+
+
+
+                <!-- SPRACHEN -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <circle cx="12" cy="12" r="9"></circle>
+
+                            <path d="M3 12H21"></path>
+
+                            <path d="M12 3C15 6 16 9 16 12C16 15 15 18 12 21"></path>
+
+                            <path d="M12 3C9 6 8 9 8 12C8 15 9 18 12 21"></path>
+
+                        </svg>
+
+                    </div>
+
+                    <span>
+                        Albanisch / Deutsch /<br>
+                        Englisch / Französisch
+                    </span>
+
+                </div>
+
+
+
+                <!-- GITHUB -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="M12 2C6.5 2 2 6.5 2 12C2 16.4 4.9 20.1 9 21.4"></path>
+
+                            <path d="M15 21.4C19.1 20.1 22 16.4 22 12C22 6.5 17.5 2 12 2"></path>
+
+                            <path d="M9 18C6.5 18.8 6 16.5 5 16"></path>
+
+                            <path d="M9 21V18.5C9 17.5 9.5 17 10 16.5"></path>
+
+                            <path d="M15 21V18.5C15 17.5 14.5 17 14 16.5"></path>
+
+                            <path d="M8 11C8 8 10 7 12 7C14 7 16 8 16 11C16 14 14 15 12 15C10 15 8 14 8 11Z"></path>
+
+                        </svg>
+
+                    </div>
+
+                    <a href="https://github.com/erdiq" target="_blank">
+                        GitHub
+                    </a>
+
+                </div>
+
+
+
+                <!-- E-MAIL -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2">
+                            </rect>
+
+                            <path d="M3 7L12 13L21 7"></path>
+
+                        </svg>
+
+                    </div>
+
+                    <a href="mailto:erdiqosi@gmail.com">
+                        E-Mail
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             RECHTE SEITE
+        ========================== -->
+
         <main class="main-content">
 
-            <!-- NAVIGATION -->
+
+            <!-- =========================
+                 NAVIGATION
+            ========================== -->
+
             <nav class="navbar">
 
-    <a href="index.html">Über mich</a>
-    <a href="resume.html">Werdegang</a>
-    <a href="skills.html">Kenntnisse</a>
-    <a href="contact.html">Kontakt</a>
+                <a href="index.html">Über mich</a>
 
-    <button id="theme-toggle" class="theme-toggle">
-        ☀️
-    </button>
+                <a href="resume.html">Werdegang</a>
 
-</nav>
+                <a href="skills.html">Kenntnisse</a>
 
-            <!-- WERDEGANG -->
+                <a href="contact.html">Kontakt</a>
+
+                <button id="theme-toggle" class="theme-toggle">
+                    ☀️
+                </button>
+
+            </nav>
+
+
+
+            <!-- =========================
+                 WERDEGANG
+            ========================== -->
+
             <section class="resume">
 
                 <h2>Werdegang</h2>
@@ -66,14 +197,20 @@
                 <div class="title-line"></div>
 
 
-                <!-- BERUFSERFAHRUNG -->
+
+                <!-- =========================
+                     BERUFSERFAHRUNG
+                ========================== -->
+
                 <section class="resume-section">
 
                     <h3>Berufserfahrung</h3>
 
                     <div class="resume-list">
 
+
                         <!-- Universität Bern -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -93,7 +230,9 @@
                         </div>
 
 
+
                         <!-- SBB -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -113,7 +252,9 @@
                         </div>
 
 
+
                         <!-- Büropraktikum -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -133,7 +274,9 @@
                         </div>
 
 
+
                         <!-- Marketing -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -153,7 +296,9 @@
                         </div>
 
 
+
                         <!-- Finanzen -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -172,19 +317,26 @@
 
                         </div>
 
+
                     </div>
 
                 </section>
 
 
-                <!-- AUSBILDUNG -->
+
+                <!-- =========================
+                     AUSBILDUNG
+                ========================== -->
+
                 <section class="resume-section">
 
                     <h3>Ausbildung</h3>
 
                     <div class="resume-list">
 
+
                         <!-- BFH -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -204,7 +356,9 @@
                         </div>
 
 
+
                         <!-- Wirtschaftsmittelschule -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -223,7 +377,9 @@
                         </div>
 
 
+
                         <!-- Oberstufe -->
+
                         <div class="resume-item">
 
                             <div class="timeline-marker">
@@ -241,6 +397,7 @@
 
                         </div>
 
+
                     </div>
 
                 </section>
@@ -251,8 +408,9 @@
 
     </div>
 
-<script src="theme.js"></script>
-    
+
+    <script src="theme.js"></script>
+
 </body>
 
 </html>
