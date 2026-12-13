@@ -3,6 +3,9 @@ let currentPage = 1;
 
 const itemsPerPage = 3;
 
+const WEATHER_CACHE_TIME = 5 * 60 * 1000;
+const TRANSPORT_CACHE_TIME = 1 * 60 * 1000;
+
 
 function getWeatherDescription(code) {
 
@@ -38,7 +41,62 @@ function getWeatherDescription(code) {
 }
 
 
+function displayWeather(data) {
+
+    const temperature =
+        data.current.temperature_2m;
+
+    const wind =
+        data.current.wind_speed_10m;
+
+    const weatherCode =
+        data.current.weather_code;
+
+
+    document.getElementById("weather-temperature").textContent =
+        temperature + " °C";
+
+    document.getElementById("weather-description").textContent =
+        getWeatherDescription(weatherCode);
+
+    document.getElementById("weather-wind").textContent =
+        "Wind: " + wind + " km/h";
+}
+
+
 async function loadWeather() {
+
+    const cachedWeather =
+        localStorage.getItem("weatherData");
+
+    const cachedTimestamp =
+        localStorage.getItem("weatherTimestamp");
+
+
+    if (
+        cachedWeather &&
+        cachedTimestamp &&
+        Date.now() - Number(cachedTimestamp) < WEATHER_CACHE_TIME
+    ) {
+
+        try {
+
+            const data =
+                JSON.parse(cachedWeather);
+
+            displayWeather(data);
+
+            return;
+
+        } catch (error) {
+
+            localStorage.removeItem("weatherData");
+            localStorage.removeItem("weatherTimestamp");
+
+        }
+
+    }
+
 
     const weatherURL =
         "https://api.open-meteo.com/v1/forecast" +
@@ -47,28 +105,36 @@ async function loadWeather() {
         "&current=temperature_2m,weather_code,wind_speed_10m" +
         "&timezone=Europe%2FZurich";
 
+
     try {
 
-        const response = await fetch(weatherURL);
+        const response =
+            await fetch(weatherURL);
 
         if (!response.ok) {
-            throw new Error("Wetterdaten konnten nicht geladen werden.");
+            throw new Error(
+                "Wetterdaten konnten nicht geladen werden."
+            );
         }
 
-        const data = await response.json();
 
-        const temperature = data.current.temperature_2m;
-        const wind = data.current.wind_speed_10m;
-        const weatherCode = data.current.weather_code;
+        const data =
+            await response.json();
 
-        document.getElementById("weather-temperature").textContent =
-            temperature + " °C";
 
-        document.getElementById("weather-description").textContent =
-            getWeatherDescription(weatherCode);
+        localStorage.setItem(
+            "weatherData",
+            JSON.stringify(data)
+        );
 
-        document.getElementById("weather-wind").textContent =
-            "Wind: " + wind + " km/h";
+        localStorage.setItem(
+            "weatherTimestamp",
+            Date.now().toString()
+        );
+
+
+        displayWeather(data);
+
 
     } catch (error) {
 
@@ -87,6 +153,7 @@ function displayTransportPage() {
         document.getElementById("transport-data");
 
     transportContainer.innerHTML = "";
+
 
     const start =
         (currentPage - 1) * itemsPerPage;
@@ -108,6 +175,7 @@ function displayTransportPage() {
                 hour: "2-digit",
                 minute: "2-digit"
             });
+
 
         const platform =
             connection.stop.platform || "–";
@@ -152,7 +220,9 @@ function displayTransportPage() {
 
 
     const totalPages =
-        Math.ceil(transportData.length / itemsPerPage);
+        Math.ceil(
+            transportData.length / itemsPerPage
+        );
 
 
     document.getElementById("page-info").textContent =
@@ -174,26 +244,81 @@ function displayTransportPage() {
 
 async function loadTransport() {
 
+    const cachedTransport =
+        localStorage.getItem("transportData");
+
+    const cachedTimestamp =
+        localStorage.getItem("transportTimestamp");
+
+
+    if (
+        cachedTransport &&
+        cachedTimestamp &&
+        Date.now() - Number(cachedTimestamp) < TRANSPORT_CACHE_TIME
+    ) {
+
+        try {
+
+            transportData =
+                JSON.parse(cachedTransport);
+
+            currentPage = 1;
+
+            displayTransportPage();
+
+            return;
+
+        } catch (error) {
+
+            localStorage.removeItem("transportData");
+            localStorage.removeItem("transportTimestamp");
+
+        }
+
+    }
+
+
     const transportURL =
         "https://transport.opendata.ch/v1/stationboard" +
         "?station=Thun" +
         "&limit=9";
 
+
     try {
 
-        const response = await fetch(transportURL);
+        const response =
+            await fetch(transportURL);
 
         if (!response.ok) {
-            throw new Error("ÖV-Daten konnten nicht geladen werden.");
+            throw new Error(
+                "ÖV-Daten konnten nicht geladen werden."
+            );
         }
 
-        const data = await response.json();
 
-        transportData = data.stationboard;
+        const data =
+            await response.json();
+
+
+        transportData =
+            data.stationboard;
+
+
+        localStorage.setItem(
+            "transportData",
+            JSON.stringify(transportData)
+        );
+
+        localStorage.setItem(
+            "transportTimestamp",
+            Date.now().toString()
+        );
+
 
         currentPage = 1;
 
         displayTransportPage();
+
 
     } catch (error) {
 
@@ -230,6 +355,7 @@ document
                 transportData.length /
                 itemsPerPage
             );
+
 
         if (currentPage < totalPages) {
 
