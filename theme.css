@@ -205,3 +205,15 @@ body.light-mode .transport-details {
 body.light-mode .transport-item {
     border-color: #dddddd;
 }
+
+body.light-mode .pagination button {
+    background-color: #e4ebff;
+
+    color: #222222;
+
+    border-color: #cccccc;
+}
+
+body.light-mode #page-info {
+    color: #555555;
+}
