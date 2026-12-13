@@ -81,6 +81,97 @@ async function loadWeather() {
 }
 
 
+function displayTransportPage() {
+
+    const transportContainer =
+        document.getElementById("transport-data");
+
+    transportContainer.innerHTML = "";
+
+    const start =
+        (currentPage - 1) * itemsPerPage;
+
+    const end =
+        start + itemsPerPage;
+
+    const pageConnections =
+        transportData.slice(start, end);
+
+
+    pageConnections.forEach(connection => {
+
+        const departure =
+            new Date(connection.stop.departure);
+
+        const departureTime =
+            departure.toLocaleTimeString("de-CH", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        const platform =
+            connection.stop.platform || "–";
+
+
+        const item =
+            document.createElement("div");
+
+        item.classList.add("transport-item");
+
+
+        const title =
+            document.createElement("div");
+
+        title.classList.add("transport-title");
+
+        title.textContent =
+            connection.category + " " +
+            connection.number +
+            " → " +
+            connection.to;
+
+
+        const details =
+            document.createElement("div");
+
+        details.classList.add("transport-details");
+
+        details.textContent =
+            "Abfahrt: " +
+            departureTime +
+            " | Gleis: " +
+            platform;
+
+
+        item.appendChild(title);
+        item.appendChild(details);
+
+        transportContainer.appendChild(item);
+
+    });
+
+
+    const totalPages =
+        Math.ceil(transportData.length / itemsPerPage);
+
+
+    document.getElementById("page-info").textContent =
+        "Seite " +
+        currentPage +
+        " / " +
+        totalPages;
+
+
+    document.getElementById("prev-page").disabled =
+        currentPage === 1;
+
+
+    document.getElementById("next-page").disabled =
+        currentPage === totalPages;
+
+}
+
+
 async function loadTransport() {
 
     const transportURL =
@@ -100,58 +191,9 @@ async function loadTransport() {
 
         transportData = data.stationboard;
 
-        const transportContainer =
-            document.getElementById("transport-data");
+        currentPage = 1;
 
-        transportContainer.innerHTML = "";
-
-        transportData.forEach(connection => {
-
-            const departure =
-                new Date(connection.stop.departure);
-
-            const departureTime =
-                departure.toLocaleTimeString("de-CH", {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                });
-
-            const platform =
-                connection.stop.platform || "–";
-
-            const item =
-                document.createElement("div");
-
-            item.classList.add("transport-item");
-
-            const title =
-                document.createElement("div");
-
-            title.classList.add("transport-title");
-
-            title.textContent =
-                connection.category + " " +
-                connection.number +
-                " → " +
-                connection.to;
-
-            const details =
-                document.createElement("div");
-
-            details.classList.add("transport-details");
-
-            details.textContent =
-                "Abfahrt: " +
-                departureTime +
-                " | Gleis: " +
-                platform;
-
-            item.appendChild(title);
-            item.appendChild(details);
-
-            transportContainer.appendChild(item);
-
-        });
+        displayTransportPage();
 
     } catch (error) {
 
@@ -162,6 +204,42 @@ async function loadTransport() {
     }
 
 }
+
+
+document
+    .getElementById("prev-page")
+    .addEventListener("click", function () {
+
+        if (currentPage > 1) {
+
+            currentPage--;
+
+            displayTransportPage();
+
+        }
+
+    });
+
+
+document
+    .getElementById("next-page")
+    .addEventListener("click", function () {
+
+        const totalPages =
+            Math.ceil(
+                transportData.length /
+                itemsPerPage
+            );
+
+        if (currentPage < totalPages) {
+
+            currentPage++;
+
+            displayTransportPage();
+
+        }
+
+    });
 
 
 async function loadLiveData() {
