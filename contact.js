@@ -1,3 +1,9 @@
+let transportData = [];
+let currentPage = 1;
+
+const itemsPerPage = 3;
+
+
 function getWeatherDescription(code) {
 
     if (code === 0) {
@@ -80,7 +86,7 @@ async function loadTransport() {
     const transportURL =
         "https://transport.opendata.ch/v1/stationboard" +
         "?station=Thun" +
-        "&limit=3";
+        "&limit=9";
 
     try {
 
@@ -92,60 +98,60 @@ async function loadTransport() {
 
         const data = await response.json();
 
+        transportData = data.stationboard;
+
         const transportContainer =
             document.getElementById("transport-data");
 
         transportContainer.innerHTML = "";
 
-        data.stationboard
-            .slice(0, 3)
-            .forEach(connection => {
+        transportData.forEach(connection => {
 
-                const departure =
-                    new Date(connection.stop.departure);
+            const departure =
+                new Date(connection.stop.departure);
 
-                const departureTime =
-                    departure.toLocaleTimeString("de-CH", {
-                        hour: "2-digit",
-                        minute: "2-digit"
-                    });
+            const departureTime =
+                departure.toLocaleTimeString("de-CH", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
 
-                const platform =
-                    connection.stop.platform || "–";
+            const platform =
+                connection.stop.platform || "–";
 
-                const item =
-                    document.createElement("div");
+            const item =
+                document.createElement("div");
 
-                item.classList.add("transport-item");
+            item.classList.add("transport-item");
 
-                const title =
-                    document.createElement("div");
+            const title =
+                document.createElement("div");
 
-                title.classList.add("transport-title");
+            title.classList.add("transport-title");
 
-                title.textContent =
-                    connection.category + " " +
-                    connection.number +
-                    " → " +
-                    connection.to;
+            title.textContent =
+                connection.category + " " +
+                connection.number +
+                " → " +
+                connection.to;
 
-                const details =
-                    document.createElement("div");
+            const details =
+                document.createElement("div");
 
-                details.classList.add("transport-details");
+            details.classList.add("transport-details");
 
-                details.textContent =
-                    "Abfahrt: " +
-                    departureTime +
-                    " | Gleis: " +
-                    platform;
+            details.textContent =
+                "Abfahrt: " +
+                departureTime +
+                " | Gleis: " +
+                platform;
 
-                item.appendChild(title);
-                item.appendChild(details);
+            item.appendChild(title);
+            item.appendChild(details);
 
-                transportContainer.appendChild(item);
+            transportContainer.appendChild(item);
 
-            });
+        });
 
     } catch (error) {
 
