@@ -377,3 +377,52 @@
     }
 
 }
+
+/* =========================
+   PAGINATION
+========================= */
+
+.pagination {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 8px 12px;
+
+    background-color: #1c3767;
+
+    color: white;
+
+    border: 1px solid #3e4b61;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.pagination button:hover {
+    border-color: #7c9cff;
+
+    background-color: #284a85;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+#page-info {
+    color: #aaaaaa;
+
+    font-size: 14px;
+}
