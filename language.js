@@ -2,7 +2,9 @@ const translations = {
 
     de: {
 
-        pageTitleHome: "Mein Portfolio",
+        /* =========================
+           ALLGEMEIN
+        ========================== */
 
         profession: "Sachbearbeiter",
 
@@ -17,6 +19,15 @@ const translations = {
         resume: "Werdegang",
         skills: "Kenntnisse",
         contact: "Kontakt",
+
+        language: "Sprache:",
+
+
+        /* =========================
+           STARTSEITE
+        ========================== */
+
+        pageTitleHome: "Mein Portfolio",
 
         aboutTitle: "Über mich",
 
@@ -45,14 +56,94 @@ const translations = {
         aiText:
             "Interesse an künstlicher Intelligenz, digitalen Prozessen und innovativen Lösungen.",
 
-        language: "Sprache:"
+
+        /* =========================
+           WERDEGANG
+        ========================== */
+
+        pageTitleResume: "Werdegang",
+
+        resumeTitle: "Werdegang",
+
+        workExperience: "Berufserfahrung",
+
+        education: "Ausbildung",
+
+
+        /* DATUM */
+
+        may2025: "Mai 2025",
+
+        today: "Heute",
+
+        aug2023: "Aug 2023",
+
+        jul2024: "Jul 2024",
+
+        jun2022: "Jun 2022",
+
+        jul2022: "Jul 2022",
+
+        jan2022: "Jan 2022",
+
+        aug2021: "Aug 2021",
+
+        sep2024: "Sep 2024",
+
+        aug2020: "Aug 2020",
+
+        aug2017: "Aug 2017",
+
+        jul2020: "Jul 2020",
+
+
+        /* BERUFSERFAHRUNG */
+
+        universityBern:
+            "Universität Bern",
+
+        palliativeAcademy:
+            "Palliativakademie Bern",
+
+        longInternshipSBB:
+            "Langzeitpraktikum Login – SBB",
+
+        officeInternship:
+            "Büropraktikum",
+
+        seegarten:
+            "Alters- und Pflegeheim Seegarten – Hünibach",
+
+        marketingDepartment:
+            "Marketing-Abteilung",
+
+        financeDepartment:
+            "Finanz-Abteilung",
+
+        practiceCompany:
+            "Praxisfirma Box65",
+
+
+        /* AUSBILDUNG */
+
+        bfh:
+            "Berner Fachhochschule Bern",
+
+        businessSchool:
+            "Wirtschaftsmittelschule Bern",
+
+        buchholzSchool:
+            "OS Buchholz Thun"
 
     },
 
 
+
     en: {
 
-        pageTitleHome: "My Portfolio",
+        /* =========================
+           GENERAL
+        ========================== */
 
         profession: "Administrative Employee",
 
@@ -67,6 +158,15 @@ const translations = {
         resume: "Resume",
         skills: "Skills",
         contact: "Contact",
+
+        language: "Language:",
+
+
+        /* =========================
+           HOME PAGE
+        ========================== */
+
+        pageTitleHome: "My Portfolio",
 
         aboutTitle: "About me",
 
@@ -95,14 +195,94 @@ const translations = {
         aiText:
             "Interest in artificial intelligence, digital processes and innovative solutions.",
 
-        language: "Language:"
+
+        /* =========================
+           RESUME
+        ========================== */
+
+        pageTitleResume: "Resume",
+
+        resumeTitle: "Resume",
+
+        workExperience: "Work Experience",
+
+        education: "Education",
+
+
+        /* DATES */
+
+        may2025: "May 2025",
+
+        today: "Present",
+
+        aug2023: "Aug 2023",
+
+        jul2024: "Jul 2024",
+
+        jun2022: "Jun 2022",
+
+        jul2022: "Jul 2022",
+
+        jan2022: "Jan 2022",
+
+        aug2021: "Aug 2021",
+
+        sep2024: "Sep 2024",
+
+        aug2020: "Aug 2020",
+
+        aug2017: "Aug 2017",
+
+        jul2020: "Jul 2020",
+
+
+        /* WORK EXPERIENCE */
+
+        universityBern:
+            "University of Bern",
+
+        palliativeAcademy:
+            "Palliative Care Academy Bern",
+
+        longInternshipSBB:
+            "Long-term Internship Login – SBB",
+
+        officeInternship:
+            "Office Internship",
+
+        seegarten:
+            "Seegarten Retirement and Nursing Home – Hünibach",
+
+        marketingDepartment:
+            "Marketing Department",
+
+        financeDepartment:
+            "Finance Department",
+
+        practiceCompany:
+            "Practice Company Box65",
+
+
+        /* EDUCATION */
+
+        bfh:
+            "Bern University of Applied Sciences",
+
+        businessSchool:
+            "Business School Bern",
+
+        buchholzSchool:
+            "OS Buchholz Thun"
 
     },
 
 
+
     fr: {
 
-        pageTitleHome: "Mon Portfolio",
+        /* =========================
+           GÉNÉRAL
+        ========================== */
 
         profession: "Employé administratif",
 
@@ -117,6 +297,15 @@ const translations = {
         resume: "Parcours",
         skills: "Compétences",
         contact: "Contact",
+
+        language: "Langue :",
+
+
+        /* =========================
+           PAGE D'ACCUEIL
+        ========================== */
+
+        pageTitleHome: "Mon Portfolio",
 
         aboutTitle: "À propos",
 
@@ -145,13 +334,96 @@ const translations = {
         aiText:
             "Intérêt pour l'intelligence artificielle, les processus numériques et les solutions innovantes.",
 
-        language: "Langue :"
+
+        /* =========================
+           PARCOURS
+        ========================== */
+
+        pageTitleResume: "Parcours",
+
+        resumeTitle: "Parcours",
+
+        workExperience:
+            "Expérience professionnelle",
+
+        education:
+            "Formation",
+
+
+        /* DATES */
+
+        may2025: "Mai 2025",
+
+        today: "Aujourd'hui",
+
+        aug2023: "Août 2023",
+
+        jul2024: "Juil. 2024",
+
+        jun2022: "Juin 2022",
+
+        jul2022: "Juil. 2022",
+
+        jan2022: "Janv. 2022",
+
+        aug2021: "Août 2021",
+
+        sep2024: "Sept. 2024",
+
+        aug2020: "Août 2020",
+
+        aug2017: "Août 2017",
+
+        jul2020: "Juil. 2020",
+
+
+        /* EXPÉRIENCE PROFESSIONNELLE */
+
+        universityBern:
+            "Université de Berne",
+
+        palliativeAcademy:
+            "Académie des soins palliatifs de Berne",
+
+        longInternshipSBB:
+            "Stage de longue durée Login – CFF",
+
+        officeInternship:
+            "Stage de bureau",
+
+        seegarten:
+            "Maison de retraite et de soins Seegarten – Hünibach",
+
+        marketingDepartment:
+            "Département marketing",
+
+        financeDepartment:
+            "Département finances",
+
+        practiceCompany:
+            "Entreprise pratique Box65",
+
+
+        /* FORMATION */
+
+        bfh:
+            "Haute école spécialisée bernoise",
+
+        businessSchool:
+            "École de commerce de Berne",
+
+        buchholzSchool:
+            "OS Buchholz Thoune"
 
     }
 
 };
 
 
+
+/* =========================
+   SPRACHE WECHSELN
+========================= */
 
 function changeLanguage(language) {
 
@@ -178,15 +450,24 @@ function changeLanguage(language) {
     });
 
 
+
+    /* HTML-Sprache anpassen */
+
     document.documentElement.lang =
         language;
 
+
+
+    /* Sprache speichern */
 
     localStorage.setItem(
         "language",
         language
     );
 
+
+
+    /* Aktive Flagge markieren */
 
     document
         .querySelectorAll(".language-button")
@@ -210,6 +491,10 @@ function changeLanguage(language) {
 
 
 
+/* =========================
+   FLAGGEN
+========================= */
+
 document
     .querySelectorAll(".language-button")
     .forEach(button => {
@@ -229,6 +514,10 @@ document
     });
 
 
+
+/* =========================
+   GESPEICHERTE SPRACHE LADEN
+========================= */
 
 const savedLanguage =
     localStorage.getItem("language") || "de";
