@@ -217,3 +217,23 @@ body.light-mode .pagination button {
 body.light-mode #page-info {
     color: #555555;
 }
+
+/* =========================
+   FOOTER
+========================= */
+
+body.light-mode .footer {
+    border-color: #dddddd;
+    color: #666666;
+}
+
+body.light-mode .language-button {
+    background-color: #f5f5f5;
+    border-color: #cccccc;
+}
+
+body.light-mode .language-button:hover,
+body.light-mode .language-button.active {
+    border-color: #7c9cff;
+    background-color: #e4ebff;
+}
