@@ -7,7 +7,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Erdi Qosi | Kontakt</title>
+    <title data-i18n="pageTitleContact">
+        Erdi Qosi | Kontakt
+    </title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -53,7 +55,9 @@
 
             <div id="image-modal" class="image-modal">
 
-                <span id="close-modal" class="close-modal">
+                <span
+                    id="close-modal"
+                    class="close-modal">
                     &times;
                 </span>
 
@@ -71,9 +75,12 @@
             </h1>
 
 
-            <p class="profession">
+            <p
+                class="profession"
+                data-i18n="profession">
                 Sachbearbeiter
             </p>
+
 
 
             <!-- =========================
@@ -106,7 +113,7 @@
                     </div>
 
 
-                    <span>
+                    <span data-i18n="location">
                         Thun, Schweiz
                     </span>
 
@@ -144,8 +151,17 @@
 
 
                     <span>
-                        Albanisch / Deutsch /<br>
-                        Englisch / Französisch
+
+                        <span data-i18n="languagesLine1">
+                            Albanisch / Deutsch /
+                        </span>
+
+                        <br>
+
+                        <span data-i18n="languagesLine2">
+                            Englisch / Französisch
+                        </span>
+
                     </span>
 
                 </div>
@@ -224,7 +240,9 @@
                     </div>
 
 
-                    <a href="mailto:erdiqosi@gmail.com">
+                    <a
+                        href="mailto:erdiqosi@gmail.com"
+                        data-i18n="email">
                         E-Mail
                     </a>
 
@@ -291,14 +309,18 @@
 
             <section class="contact">
 
-                <h2>
+
+                <h2 data-i18n="contactTitle">
                     Kontakt
                 </h2>
+
 
                 <div class="title-line"></div>
 
 
-                <p class="contact-intro">
+                <p
+                    class="contact-intro"
+                    data-i18n="contactIntro">
                     Du möchtest mit mir Kontakt aufnehmen?
                     Schreib mir gerne eine Nachricht.
                 </p>
@@ -318,15 +340,19 @@
 
                     <div class="form-group">
 
-                        <label for="name">
+                        <label
+                            for="name"
+                            data-i18n="formName">
                             Name
                         </label>
+
 
                         <input
                             type="text"
                             id="name"
                             name="name"
                             placeholder="Dein Name"
+                            data-i18n-placeholder="formNamePlaceholder"
                             required
                         >
 
@@ -338,15 +364,19 @@
 
                     <div class="form-group">
 
-                        <label for="email">
+                        <label
+                            for="email"
+                            data-i18n="formEmail">
                             E-Mail
                         </label>
+
 
                         <input
                             type="email"
                             id="email"
                             name="email"
                             placeholder="Deine E-Mail-Adresse"
+                            data-i18n-placeholder="formEmailPlaceholder"
                             required
                         >
 
@@ -358,15 +388,19 @@
 
                     <div class="form-group">
 
-                        <label for="subject">
+                        <label
+                            for="subject"
+                            data-i18n="formSubject">
                             Betreff
                         </label>
+
 
                         <input
                             type="text"
                             id="subject"
                             name="subject"
                             placeholder="Betreff deiner Nachricht"
+                            data-i18n-placeholder="formSubjectPlaceholder"
                             required
                         >
 
@@ -378,15 +412,19 @@
 
                     <div class="form-group">
 
-                        <label for="message">
+                        <label
+                            for="message"
+                            data-i18n="formMessage">
                             Nachricht
                         </label>
+
 
                         <textarea
                             id="message"
                             name="message"
                             rows="7"
                             placeholder="Schreib hier deine Nachricht..."
+                            data-i18n-placeholder="formMessagePlaceholder"
                             required
                         ></textarea>
 
@@ -398,10 +436,9 @@
 
                     <button
                         type="submit"
-                        class="contact-button">
-
+                        class="contact-button"
+                        data-i18n="sendMessage">
                         Nachricht senden
-
                     </button>
 
 
@@ -415,13 +452,15 @@
 
                 <div class="location-section">
 
-                    <h3>
+                    <h3 data-i18n="locationTitle">
                         Standort
                     </h3>
 
-                    <p>
+
+                    <p data-i18n="location">
                         Thun, Schweiz
                     </p>
+
 
                     <div id="map"></div>
 
@@ -435,7 +474,8 @@
 
                 <section class="live-info">
 
-                    <h3>
+
+                    <h3 data-i18n="currentInformation">
                         Aktuelle Informationen
                     </h3>
 
@@ -449,7 +489,8 @@
 
                         <div class="live-card">
 
-                            <h4>
+
+                            <h4 data-i18n="weatherTitle">
                                 🌤 Wetter in Thun
                             </h4>
 
@@ -464,6 +505,7 @@
 
                             <p id="weather-wind"></p>
 
+
                         </div>
 
 
@@ -474,12 +516,15 @@
 
                         <div class="live-card">
 
-                            <h4>
+
+                            <h4 data-i18n="transportTitle">
                                 🚆 ÖV ab Thun
                             </h4>
 
 
-                            <div id="transport-data">
+                            <div
+                                id="transport-data"
+                                data-i18n="transportLoading">
                                 Abfahrten werden geladen...
                             </div>
 
@@ -489,19 +534,27 @@
 
                             <div class="pagination">
 
-                                <button id="prev-page">
+
+                                <button
+                                    id="prev-page"
+                                    data-i18n="previousPage">
                                     ← Zurück
                                 </button>
 
 
-                                <span id="page-info">
+                                <span
+                                    id="page-info"
+                                    data-i18n="pageOne">
                                     Seite 1
                                 </span>
 
 
-                                <button id="next-page">
+                                <button
+                                    id="next-page"
+                                    data-i18n="nextPage">
                                     Weiter →
                                 </button>
+
 
                             </div>
 
@@ -539,9 +592,7 @@
             <span
                 class="footer-language-text"
                 data-i18n="language">
-
                 Sprache:
-
             </span>
 
 
@@ -549,9 +600,7 @@
                 class="language-button"
                 data-lang="de"
                 title="Deutsch">
-
                 🇩🇪
-
             </button>
 
 
@@ -559,9 +608,7 @@
                 class="language-button"
                 data-lang="en"
                 title="English">
-
                 🇬🇧
-
             </button>
 
 
@@ -569,9 +616,7 @@
                 class="language-button"
                 data-lang="fr"
                 title="Français">
-
                 🇫🇷
-
             </button>
 
         </div>
@@ -604,7 +649,7 @@
     <script>
 
         const map =
-            L.map('map')
+            L.map("map")
                 .setView(
                     [46.758, 7.628],
                     13
@@ -612,10 +657,10 @@
 
 
         L.tileLayer(
-            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
             {
                 attribution:
-                    '&copy; OpenStreetMap'
+                    "&copy; OpenStreetMap"
             }
         ).addTo(map);
 
@@ -625,7 +670,7 @@
         )
             .addTo(map)
             .bindPopup(
-                'Thun, Schweiz'
+                "Thun, Schweiz"
             )
             .openPopup();
 
@@ -633,17 +678,17 @@
 
 
 
-    <!-- Dark / Light Mode -->
+    <!-- DARK / LIGHT MODE -->
 
     <script src="theme.js"></script>
 
 
-    <!-- Profilbild Popup -->
+    <!-- PROFILBILD POPUP -->
 
     <script src="image-popup.js"></script>
 
 
-    <!-- Sprachwechsel -->
+    <!-- SPRACHWECHSEL -->
 
     <script src="language.js"></script>
 
