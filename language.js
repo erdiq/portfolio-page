@@ -70,37 +70,25 @@ const translations = {
         education: "Ausbildung",
 
 
-        /* DATUM */
+        /* DATEN */
 
         may2025: "Mai 2025",
-
         today: "Heute",
-
         aug2023: "Aug 2023",
-
         jul2024: "Jul 2024",
-
         jun2022: "Jun 2022",
-
         jul2022: "Jul 2022",
-
         jan2022: "Jan 2022",
-
         aug2021: "Aug 2021",
-
         sep2024: "Sep 2024",
-
         aug2020: "Aug 2020",
-
         aug2017: "Aug 2017",
-
         jul2020: "Jul 2020",
 
 
         /* BERUFSERFAHRUNG */
 
-        universityBern:
-            "Universität Bern",
+        universityBern: "Universität Bern",
 
         palliativeAcademy:
             "Palliativakademie Bern",
@@ -133,7 +121,108 @@ const translations = {
             "Wirtschaftsmittelschule Bern",
 
         buchholzSchool:
-            "OS Buchholz Thun"
+            "OS Buchholz Thun",
+
+
+        /* =========================
+           KENNTNISSE
+        ========================== */
+
+        pageTitleSkills: "Kenntnisse",
+
+        skillsTitle: "Kenntnisse",
+
+        skillsIntro:
+            "Hier findest du eine Übersicht über Technologien, Programme und Plattformen, mit denen ich bereits gearbeitet habe.",
+
+        webProgramming:
+            "Web & Programmierung",
+
+        databases:
+            "Datenbanken",
+
+        toolsPlatforms:
+            "Tools & Plattformen",
+
+        languageSkills:
+            "Sprachkenntnisse",
+
+        germanSkill:
+            "DE Deutsch",
+
+        albanianSkill:
+            "AL Albanisch",
+
+        englishSkill:
+            "GB Englisch",
+
+        frenchSkill:
+            "FR Französisch",
+
+
+        /* =========================
+           KONTAKT
+        ========================== */
+
+        pageTitleContact:
+            "Erdi Qosi | Kontakt",
+
+        contactTitle:
+            "Kontakt",
+
+        contactIntro:
+            "Du möchtest mit mir Kontakt aufnehmen? Schreib mir gerne eine Nachricht.",
+
+        formName:
+            "Name",
+
+        formNamePlaceholder:
+            "Dein Name",
+
+        formEmail:
+            "E-Mail",
+
+        formEmailPlaceholder:
+            "Deine E-Mail-Adresse",
+
+        formSubject:
+            "Betreff",
+
+        formSubjectPlaceholder:
+            "Betreff deiner Nachricht",
+
+        formMessage:
+            "Nachricht",
+
+        formMessagePlaceholder:
+            "Schreib hier deine Nachricht...",
+
+        sendMessage:
+            "Nachricht senden",
+
+        locationTitle:
+            "Standort",
+
+        currentInformation:
+            "Aktuelle Informationen",
+
+        weatherTitle:
+            "🌤 Wetter in Thun",
+
+        transportTitle:
+            "🚆 ÖV ab Thun",
+
+        transportLoading:
+            "Abfahrten werden geladen...",
+
+        previousPage:
+            "← Zurück",
+
+        nextPage:
+            "Weiter →",
+
+        pageOne:
+            "Seite 1"
 
     },
 
@@ -204,35 +293,26 @@ const translations = {
 
         resumeTitle: "Resume",
 
-        workExperience: "Work Experience",
+        workExperience:
+            "Work Experience",
 
-        education: "Education",
+        education:
+            "Education",
 
 
         /* DATES */
 
         may2025: "May 2025",
-
         today: "Present",
-
         aug2023: "Aug 2023",
-
         jul2024: "Jul 2024",
-
         jun2022: "Jun 2022",
-
         jul2022: "Jul 2022",
-
         jan2022: "Jan 2022",
-
         aug2021: "Aug 2021",
-
         sep2024: "Sep 2024",
-
         aug2020: "Aug 2020",
-
         aug2017: "Aug 2017",
-
         jul2020: "Jul 2020",
 
 
@@ -272,7 +352,110 @@ const translations = {
             "Business School Bern",
 
         buchholzSchool:
-            "OS Buchholz Thun"
+            "OS Buchholz Thun",
+
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        pageTitleSkills:
+            "Skills",
+
+        skillsTitle:
+            "Skills",
+
+        skillsIntro:
+            "Here you can find an overview of technologies, programs and platforms that I have already worked with.",
+
+        webProgramming:
+            "Web & Programming",
+
+        databases:
+            "Databases",
+
+        toolsPlatforms:
+            "Tools & Platforms",
+
+        languageSkills:
+            "Language Skills",
+
+        germanSkill:
+            "DE German",
+
+        albanianSkill:
+            "AL Albanian",
+
+        englishSkill:
+            "GB English",
+
+        frenchSkill:
+            "FR French",
+
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        pageTitleContact:
+            "Erdi Qosi | Contact",
+
+        contactTitle:
+            "Contact",
+
+        contactIntro:
+            "Would you like to get in touch with me? Feel free to send me a message.",
+
+        formName:
+            "Name",
+
+        formNamePlaceholder:
+            "Your name",
+
+        formEmail:
+            "Email",
+
+        formEmailPlaceholder:
+            "Your email address",
+
+        formSubject:
+            "Subject",
+
+        formSubjectPlaceholder:
+            "Subject of your message",
+
+        formMessage:
+            "Message",
+
+        formMessagePlaceholder:
+            "Write your message here...",
+
+        sendMessage:
+            "Send message",
+
+        locationTitle:
+            "Location",
+
+        currentInformation:
+            "Current Information",
+
+        weatherTitle:
+            "🌤 Weather in Thun",
+
+        transportTitle:
+            "🚆 Public transport from Thun",
+
+        transportLoading:
+            "Departures are loading...",
+
+        previousPage:
+            "← Back",
+
+        nextPage:
+            "Next →",
+
+        pageOne:
+            "Page 1"
 
     },
 
@@ -284,52 +467,73 @@ const translations = {
            GÉNÉRAL
         ========================== */
 
-        profession: "Employé administratif",
+        profession:
+            "Employé administratif",
 
-        location: "Thoune, Suisse",
+        location:
+            "Thoune, Suisse",
 
-        languagesLine1: "Albanais / Allemand /",
-        languagesLine2: "Anglais / Français",
+        languagesLine1:
+            "Albanais / Allemand /",
 
-        email: "E-mail",
+        languagesLine2:
+            "Anglais / Français",
 
-        about: "À propos",
-        resume: "Parcours",
-        skills: "Compétences",
-        contact: "Contact",
+        email:
+            "E-mail",
 
-        language: "Langue :",
+        about:
+            "À propos",
+
+        resume:
+            "Parcours",
+
+        skills:
+            "Compétences",
+
+        contact:
+            "Contact",
+
+        language:
+            "Langue :",
 
 
         /* =========================
            PAGE D'ACCUEIL
         ========================== */
 
-        pageTitleHome: "Mon Portfolio",
+        pageTitleHome:
+            "Mon Portfolio",
 
-        aboutTitle: "À propos",
+        aboutTitle:
+            "À propos",
 
         aboutText:
             "Bonjour, je m'appelle Erdi Qosi. Je m'intéresse particulièrement au lien entre l'économie et l'informatique. Actuellement, j'étudie Digital Business & AI à temps partiel à la Haute école spécialisée bernoise. En parallèle de mes études, j'acquiers une expérience professionnelle précieuse et je développe continuellement mes compétences professionnelles et personnelles.",
 
-        activitiesTitle: "Mes activités",
+        activitiesTitle:
+            "Mes activités",
 
-        studyTitle: "Études",
+        studyTitle:
+            "Études",
 
         studyText:
             "Digital Business & AI à la Haute école spécialisée bernoise avec une spécialisation en gestion de projet.",
 
-        jobTitle: "Travail",
+        jobTitle:
+            "Travail",
 
         jobText:
             "Administration des cours à la Palliativakademie Bern avec un accent sur la planification et l'organisation.",
 
-        webTitle: "Web & IT",
+        webTitle:
+            "Web & IT",
 
         webText:
             "Premières expériences avec HTML, CSS, JavaScript, Python et Vue.js.",
 
-        aiTitle: "IA & Digitalisation",
+        aiTitle:
+            "IA & Digitalisation",
 
         aiText:
             "Intérêt pour l'intelligence artificielle, les processus numériques et les solutions innovantes.",
@@ -339,9 +543,11 @@ const translations = {
            PARCOURS
         ========================== */
 
-        pageTitleResume: "Parcours",
+        pageTitleResume:
+            "Parcours",
 
-        resumeTitle: "Parcours",
+        resumeTitle:
+            "Parcours",
 
         workExperience:
             "Expérience professionnelle",
@@ -353,27 +559,16 @@ const translations = {
         /* DATES */
 
         may2025: "Mai 2025",
-
         today: "Aujourd'hui",
-
         aug2023: "Août 2023",
-
         jul2024: "Juil. 2024",
-
         jun2022: "Juin 2022",
-
         jul2022: "Juil. 2022",
-
         jan2022: "Janv. 2022",
-
         aug2021: "Août 2021",
-
         sep2024: "Sept. 2024",
-
         aug2020: "Août 2020",
-
         aug2017: "Août 2017",
-
         jul2020: "Juil. 2020",
 
 
@@ -413,7 +608,110 @@ const translations = {
             "École de commerce de Berne",
 
         buchholzSchool:
-            "OS Buchholz Thoune"
+            "OS Buchholz Thoune",
+
+
+        /* =========================
+           COMPÉTENCES
+        ========================== */
+
+        pageTitleSkills:
+            "Compétences",
+
+        skillsTitle:
+            "Compétences",
+
+        skillsIntro:
+            "Tu trouveras ici un aperçu des technologies, programmes et plateformes avec lesquels j'ai déjà travaillé.",
+
+        webProgramming:
+            "Web & Programmation",
+
+        databases:
+            "Bases de données",
+
+        toolsPlatforms:
+            "Outils & Plateformes",
+
+        languageSkills:
+            "Compétences linguistiques",
+
+        germanSkill:
+            "DE Allemand",
+
+        albanianSkill:
+            "AL Albanais",
+
+        englishSkill:
+            "GB Anglais",
+
+        frenchSkill:
+            "FR Français",
+
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        pageTitleContact:
+            "Erdi Qosi | Contact",
+
+        contactTitle:
+            "Contact",
+
+        contactIntro:
+            "Tu souhaites me contacter ? N'hésite pas à m'envoyer un message.",
+
+        formName:
+            "Nom",
+
+        formNamePlaceholder:
+            "Ton nom",
+
+        formEmail:
+            "E-mail",
+
+        formEmailPlaceholder:
+            "Ton adresse e-mail",
+
+        formSubject:
+            "Objet",
+
+        formSubjectPlaceholder:
+            "Objet de ton message",
+
+        formMessage:
+            "Message",
+
+        formMessagePlaceholder:
+            "Écris ton message ici...",
+
+        sendMessage:
+            "Envoyer le message",
+
+        locationTitle:
+            "Localisation",
+
+        currentInformation:
+            "Informations actuelles",
+
+        weatherTitle:
+            "🌤 Météo à Thoune",
+
+        transportTitle:
+            "🚆 Transports publics depuis Thoune",
+
+        transportLoading:
+            "Les départs sont en cours de chargement...",
+
+        previousPage:
+            "← Retour",
+
+        nextPage:
+            "Suivant →",
+
+        pageOne:
+            "Page 1"
 
     }
 
@@ -437,6 +735,19 @@ function changeLanguage(language) {
             element.getAttribute("data-i18n");
 
 
+        /*
+        Dynamische API-Bereiche werden hier
+        nicht überschrieben.
+        */
+
+        if (
+            element.id === "transport-data" ||
+            element.id === "page-info"
+        ) {
+            return;
+        }
+
+
         if (
             translations[language] &&
             translations[language][key]
@@ -451,14 +762,50 @@ function changeLanguage(language) {
 
 
 
-    /* HTML-Sprache anpassen */
+    /* =========================
+       PLACEHOLDER ÜBERSETZEN
+    ========================== */
+
+    const placeholderElements =
+        document.querySelectorAll(
+            "[data-i18n-placeholder]"
+        );
+
+
+    placeholderElements.forEach(element => {
+
+        const key =
+            element.getAttribute(
+                "data-i18n-placeholder"
+            );
+
+
+        if (
+            translations[language] &&
+            translations[language][key]
+        ) {
+
+            element.placeholder =
+                translations[language][key];
+
+        }
+
+    });
+
+
+
+    /* =========================
+       HTML-SPRACHE
+    ========================== */
 
     document.documentElement.lang =
         language;
 
 
 
-    /* Sprache speichern */
+    /* =========================
+       SPRACHE SPEICHERN
+    ========================== */
 
     localStorage.setItem(
         "language",
@@ -467,7 +814,9 @@ function changeLanguage(language) {
 
 
 
-    /* Aktive Flagge markieren */
+    /* =========================
+       AKTIVE FLAGGE
+    ========================== */
 
     document
         .querySelectorAll(".language-button")
@@ -486,6 +835,24 @@ function changeLanguage(language) {
             }
 
         });
+
+
+
+    /* =========================
+       ANDERE JAVASCRIPT-DATEIEN
+       INFORMIEREN
+    ========================== */
+
+    document.dispatchEvent(
+        new CustomEvent(
+            "languageChanged",
+            {
+                detail: {
+                    language: language
+                }
+            }
+        )
+    );
 
 }
 
