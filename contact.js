@@ -1,5 +1,6 @@
 let transportData = [];
 let currentPage = 1;
+let currentWeatherData = null;
 
 const itemsPerPage = 3;
 
@@ -7,67 +8,289 @@ const WEATHER_CACHE_TIME = 5 * 60 * 1000;
 const TRANSPORT_CACHE_TIME = 1 * 60 * 1000;
 
 
-function getWeatherDescription(code) {
+/* =========================
+   DYNAMISCHE ÜBERSETZUNGEN
+========================= */
 
-    if (code === 0) {
-        return "Klar";
+const contactTranslations = {
+
+    de: {
+
+        clear: "Klar",
+        partlyCloudy: "Teilweise bewölkt",
+        fog: "Nebel",
+        rain: "Regen",
+        snow: "Schnee",
+        showers: "Regenschauer",
+        thunderstorm: "Gewitter",
+        unknownWeather: "Unbekanntes Wetter",
+
+        wind: "Wind",
+
+        departure: "Abfahrt",
+        platform: "Gleis",
+        page: "Seite",
+
+        weatherError:
+            "Wetterdaten konnten nicht geladen werden.",
+
+        transportError:
+            "ÖV-Daten konnten nicht geladen werden."
+
+    },
+
+
+    en: {
+
+        clear: "Clear",
+        partlyCloudy: "Partly cloudy",
+        fog: "Fog",
+        rain: "Rain",
+        snow: "Snow",
+        showers: "Showers",
+        thunderstorm: "Thunderstorm",
+        unknownWeather: "Unknown weather",
+
+        wind: "Wind",
+
+        departure: "Departure",
+        platform: "Platform",
+        page: "Page",
+
+        weatherError:
+            "Weather data could not be loaded.",
+
+        transportError:
+            "Public transport data could not be loaded."
+
+    },
+
+
+    fr: {
+
+        clear: "Dégagé",
+        partlyCloudy: "Partiellement nuageux",
+        fog: "Brouillard",
+        rain: "Pluie",
+        snow: "Neige",
+        showers: "Averses",
+        thunderstorm: "Orage",
+        unknownWeather: "Météo inconnue",
+
+        wind: "Vent",
+
+        departure: "Départ",
+        platform: "Voie",
+        page: "Page",
+
+        weatherError:
+            "Les données météo n'ont pas pu être chargées.",
+
+        transportError:
+            "Les données des transports publics n'ont pas pu être chargées."
+
     }
 
-    if (code === 1 || code === 2 || code === 3) {
-        return "Teilweise bewölkt";
-    }
+};
 
-    if (code === 45 || code === 48) {
-        return "Nebel";
-    }
 
-    if (code >= 51 && code <= 67) {
-        return "Regen";
-    }
 
-    if (code >= 71 && code <= 77) {
-        return "Schnee";
-    }
+/* =========================
+   AKTUELLE SPRACHE
+========================= */
 
-    if (code >= 80 && code <= 82) {
-        return "Regenschauer";
-    }
+function getCurrentLanguage() {
 
-    if (code >= 95) {
-        return "Gewitter";
-    }
+    return localStorage.getItem("language") || "de";
 
-    return "Unbekanntes Wetter";
 }
 
 
+
+/* =========================
+   ÜBERSETZUNG HOLEN
+========================= */
+
+function getTranslation(key) {
+
+    const language =
+        getCurrentLanguage();
+
+
+    if (
+        contactTranslations[language] &&
+        contactTranslations[language][key]
+    ) {
+
+        return contactTranslations[language][key];
+
+    }
+
+
+    return contactTranslations.de[key];
+
+}
+
+
+
+/* =========================
+   ZEITFORMAT
+========================= */
+
+function getTimeLocale() {
+
+    const language =
+        getCurrentLanguage();
+
+
+    if (language === "en") {
+        return "en-GB";
+    }
+
+
+    if (language === "fr") {
+        return "fr-CH";
+    }
+
+
+    return "de-CH";
+
+}
+
+
+
+/* =========================
+   WETTERBESCHREIBUNG
+========================= */
+
+function getWeatherDescription(code) {
+
+    if (code === 0) {
+
+        return getTranslation("clear");
+
+    }
+
+
+    if (
+        code === 1 ||
+        code === 2 ||
+        code === 3
+    ) {
+
+        return getTranslation("partlyCloudy");
+
+    }
+
+
+    if (
+        code === 45 ||
+        code === 48
+    ) {
+
+        return getTranslation("fog");
+
+    }
+
+
+    if (
+        code >= 51 &&
+        code <= 67
+    ) {
+
+        return getTranslation("rain");
+
+    }
+
+
+    if (
+        code >= 71 &&
+        code <= 77
+    ) {
+
+        return getTranslation("snow");
+
+    }
+
+
+    if (
+        code >= 80 &&
+        code <= 82
+    ) {
+
+        return getTranslation("showers");
+
+    }
+
+
+    if (code >= 95) {
+
+        return getTranslation("thunderstorm");
+
+    }
+
+
+    return getTranslation("unknownWeather");
+
+}
+
+
+
+/* =========================
+   WETTER ANZEIGEN
+========================= */
+
 function displayWeather(data) {
+
+    currentWeatherData =
+        data;
+
 
     const temperature =
         data.current.temperature_2m;
 
+
     const wind =
         data.current.wind_speed_10m;
+
 
     const weatherCode =
         data.current.weather_code;
 
 
-    document.getElementById("weather-temperature").textContent =
+    document
+        .getElementById("weather-temperature")
+        .textContent =
         temperature + " °C";
 
-    document.getElementById("weather-description").textContent =
+
+    document
+        .getElementById("weather-description")
+        .textContent =
         getWeatherDescription(weatherCode);
 
-    document.getElementById("weather-wind").textContent =
-        "Wind: " + wind + " km/h";
+
+    document
+        .getElementById("weather-wind")
+        .textContent =
+        getTranslation("wind") +
+        ": " +
+        wind +
+        " km/h";
+
 }
 
+
+
+/* =========================
+   WETTER LADEN
+========================= */
 
 async function loadWeather() {
 
     const cachedWeather =
         localStorage.getItem("weatherData");
+
 
     const cachedTimestamp =
         localStorage.getItem("weatherTimestamp");
@@ -76,7 +299,8 @@ async function loadWeather() {
     if (
         cachedWeather &&
         cachedTimestamp &&
-        Date.now() - Number(cachedTimestamp) < WEATHER_CACHE_TIME
+        Date.now() - Number(cachedTimestamp)
+            < WEATHER_CACHE_TIME
     ) {
 
         try {
@@ -84,18 +308,26 @@ async function loadWeather() {
             const data =
                 JSON.parse(cachedWeather);
 
+
             displayWeather(data);
+
 
             return;
 
         } catch (error) {
 
-            localStorage.removeItem("weatherData");
-            localStorage.removeItem("weatherTimestamp");
+            localStorage.removeItem(
+                "weatherData"
+            );
+
+            localStorage.removeItem(
+                "weatherTimestamp"
+            );
 
         }
 
     }
+
 
 
     const weatherURL =
@@ -111,10 +343,13 @@ async function loadWeather() {
         const response =
             await fetch(weatherURL);
 
+
         if (!response.ok) {
+
             throw new Error(
-                "Wetterdaten konnten nicht geladen werden."
+                getTranslation("weatherError")
             );
+
         }
 
 
@@ -127,6 +362,7 @@ async function loadWeather() {
             JSON.stringify(data)
         );
 
+
         localStorage.setItem(
             "weatherTimestamp",
             Date.now().toString()
@@ -138,144 +374,265 @@ async function loadWeather() {
 
     } catch (error) {
 
-        document.getElementById("weather-temperature").textContent =
-            "Wetterdaten konnten nicht geladen werden.";
+        document
+            .getElementById(
+                "weather-temperature"
+            )
+            .textContent =
+            getTranslation("weatherError");
+
+
+        document
+            .getElementById(
+                "weather-description"
+            )
+            .textContent = "";
+
+
+        document
+            .getElementById(
+                "weather-wind"
+            )
+            .textContent = "";
+
 
         console.error(error);
+
     }
 
 }
 
 
+
+/* =========================
+   ÖV-SEITE ANZEIGEN
+========================= */
+
 function displayTransportPage() {
 
     const transportContainer =
-        document.getElementById("transport-data");
+        document.getElementById(
+            "transport-data"
+        );
+
 
     transportContainer.innerHTML = "";
 
 
     const start =
-        (currentPage - 1) * itemsPerPage;
+        (currentPage - 1) *
+        itemsPerPage;
+
 
     const end =
-        start + itemsPerPage;
+        start +
+        itemsPerPage;
+
 
     const pageConnections =
-        transportData.slice(start, end);
+        transportData.slice(
+            start,
+            end
+        );
 
 
-    pageConnections.forEach(connection => {
+    pageConnections.forEach(
+        connection => {
 
-        const departure =
-            new Date(connection.stop.departure);
-
-        const departureTime =
-            departure.toLocaleTimeString("de-CH", {
-                hour: "2-digit",
-                minute: "2-digit"
-            });
+            const departure =
+                new Date(
+                    connection.stop.departure
+                );
 
 
-        const platform =
-            connection.stop.platform || "–";
+            const departureTime =
+                departure.toLocaleTimeString(
+                    getTimeLocale(),
+                    {
+                        hour: "2-digit",
+                        minute: "2-digit"
+                    }
+                );
 
 
-        const item =
-            document.createElement("div");
-
-        item.classList.add("transport-item");
-
-
-        const title =
-            document.createElement("div");
-
-        title.classList.add("transport-title");
-
-        title.textContent =
-            connection.category + " " +
-            connection.number +
-            " → " +
-            connection.to;
+            const platform =
+                connection.stop.platform ||
+                "–";
 
 
-        const details =
-            document.createElement("div");
-
-        details.classList.add("transport-details");
-
-        details.textContent =
-            "Abfahrt: " +
-            departureTime +
-            " | Gleis: " +
-            platform;
+            const item =
+                document.createElement(
+                    "div"
+                );
 
 
-        item.appendChild(title);
-        item.appendChild(details);
+            item.classList.add(
+                "transport-item"
+            );
 
-        transportContainer.appendChild(item);
 
-    });
+            const title =
+                document.createElement(
+                    "div"
+                );
+
+
+            title.classList.add(
+                "transport-title"
+            );
+
+
+            title.textContent =
+                connection.category +
+                " " +
+                connection.number +
+                " → " +
+                connection.to;
+
+
+
+            const details =
+                document.createElement(
+                    "div"
+                );
+
+
+            details.classList.add(
+                "transport-details"
+            );
+
+
+            details.textContent =
+                getTranslation(
+                    "departure"
+                ) +
+                ": " +
+                departureTime +
+                " | " +
+                getTranslation(
+                    "platform"
+                ) +
+                ": " +
+                platform;
+
+
+
+            item.appendChild(
+                title
+            );
+
+
+            item.appendChild(
+                details
+            );
+
+
+            transportContainer.appendChild(
+                item
+            );
+
+        }
+    );
+
 
 
     const totalPages =
         Math.ceil(
-            transportData.length / itemsPerPage
+            transportData.length /
+            itemsPerPage
         );
 
 
-    document.getElementById("page-info").textContent =
-        "Seite " +
+
+    document
+        .getElementById(
+            "page-info"
+        )
+        .textContent =
+        getTranslation("page") +
+        " " +
         currentPage +
         " / " +
         totalPages;
 
 
-    document.getElementById("prev-page").disabled =
+
+    document
+        .getElementById(
+            "prev-page"
+        )
+        .disabled =
         currentPage === 1;
 
 
-    document.getElementById("next-page").disabled =
+
+    document
+        .getElementById(
+            "next-page"
+        )
+        .disabled =
         currentPage === totalPages;
 
 }
 
 
+
+/* =========================
+   ÖV LADEN
+========================= */
+
 async function loadTransport() {
 
     const cachedTransport =
-        localStorage.getItem("transportData");
+        localStorage.getItem(
+            "transportData"
+        );
+
 
     const cachedTimestamp =
-        localStorage.getItem("transportTimestamp");
+        localStorage.getItem(
+            "transportTimestamp"
+        );
 
 
     if (
         cachedTransport &&
         cachedTimestamp &&
-        Date.now() - Number(cachedTimestamp) < TRANSPORT_CACHE_TIME
+        Date.now() - Number(cachedTimestamp)
+            < TRANSPORT_CACHE_TIME
     ) {
 
         try {
 
             transportData =
-                JSON.parse(cachedTransport);
+                JSON.parse(
+                    cachedTransport
+                );
+
 
             currentPage = 1;
 
+
             displayTransportPage();
+
 
             return;
 
         } catch (error) {
 
-            localStorage.removeItem("transportData");
-            localStorage.removeItem("transportTimestamp");
+            localStorage.removeItem(
+                "transportData"
+            );
+
+
+            localStorage.removeItem(
+                "transportTimestamp"
+            );
 
         }
 
     }
+
 
 
     const transportURL =
@@ -287,12 +644,19 @@ async function loadTransport() {
     try {
 
         const response =
-            await fetch(transportURL);
+            await fetch(
+                transportURL
+            );
+
 
         if (!response.ok) {
+
             throw new Error(
-                "ÖV-Daten konnten nicht geladen werden."
+                getTranslation(
+                    "transportError"
+                )
             );
+
         }
 
 
@@ -306,8 +670,11 @@ async function loadTransport() {
 
         localStorage.setItem(
             "transportData",
-            JSON.stringify(transportData)
+            JSON.stringify(
+                transportData
+            )
         );
+
 
         localStorage.setItem(
             "transportTimestamp",
@@ -317,65 +684,149 @@ async function loadTransport() {
 
         currentPage = 1;
 
+
         displayTransportPage();
 
 
     } catch (error) {
 
-        document.getElementById("transport-data").textContent =
-            "ÖV-Daten konnten nicht geladen werden.";
+        document
+            .getElementById(
+                "transport-data"
+            )
+            .textContent =
+            getTranslation(
+                "transportError"
+            );
+
 
         console.error(error);
+
     }
 
 }
 
 
+
+/* =========================
+   PAGINATION ZURÜCK
+========================= */
+
 document
     .getElementById("prev-page")
-    .addEventListener("click", function () {
+    .addEventListener(
+        "click",
+        function () {
 
-        if (currentPage > 1) {
+            if (currentPage > 1) {
 
-            currentPage--;
+                currentPage--;
 
-            displayTransportPage();
+
+                displayTransportPage();
+
+            }
 
         }
+    );
 
-    });
 
+
+/* =========================
+   PAGINATION WEITER
+========================= */
 
 document
     .getElementById("next-page")
-    .addEventListener("click", function () {
+    .addEventListener(
+        "click",
+        function () {
 
-        const totalPages =
-            Math.ceil(
-                transportData.length /
-                itemsPerPage
+            const totalPages =
+                Math.ceil(
+                    transportData.length /
+                    itemsPerPage
+                );
+
+
+            if (
+                currentPage <
+                totalPages
+            ) {
+
+                currentPage++;
+
+
+                displayTransportPage();
+
+            }
+
+        }
+    );
+
+
+
+/* =========================
+   SPRACHWECHSEL
+========================= */
+
+document.addEventListener(
+    "languageChanged",
+    function () {
+
+        /*
+        Wetter erneut anzeigen,
+        aber KEINE neue API-Abfrage.
+        */
+
+        if (currentWeatherData) {
+
+            displayWeather(
+                currentWeatherData
             );
 
+        }
 
-        if (currentPage < totalPages) {
 
-            currentPage++;
+
+        /*
+        ÖV erneut anzeigen,
+        aber KEINE neue API-Abfrage.
+        */
+
+        if (
+            transportData.length > 0
+        ) {
 
             displayTransportPage();
 
         }
 
-    });
+    }
+);
 
+
+
+/* =========================
+   LIVE-DATEN LADEN
+========================= */
 
 async function loadLiveData() {
 
     await Promise.all([
+
         loadWeather(),
+
         loadTransport()
+
     ]);
 
 }
 
+
+
+/* =========================
+   START
+========================= */
 
 loadLiveData();
