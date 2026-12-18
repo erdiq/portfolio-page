@@ -192,6 +192,357 @@
 }
 
 
+
+/* =====================================================
+   PROJEKT POPUP
+===================================================== */
+
+.project-modal {
+    display: none;
+
+    position: fixed;
+
+    z-index: 2000;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.82);
+
+    backdrop-filter: blur(5px);
+
+    overflow-y: auto;
+
+    padding: 40px 20px;
+}
+
+
+/* Wenn Popup geöffnet ist */
+
+.project-modal.active {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+}
+
+
+/* =========================
+   POPUP INHALT
+========================= */
+
+.project-modal-content {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    background-color: #22252b;
+
+    border: 1px solid #3e4b61;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.55);
+
+    animation: projectModalOpen 0.3s ease;
+}
+
+
+/* Öffnungsanimation */
+
+@keyframes projectModalOpen {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px)
+                   scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0)
+                   scale(1);
+    }
+
+}
+
+
+/* =========================
+   SCHLIESSEN BUTTON
+========================= */
+
+.project-modal-close {
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    z-index: 10;
+
+    width: 40px;
+
+    height: 40px;
+
+    border: 1px solid #555555;
+
+    border-radius: 50%;
+
+    background-color: rgba(24, 24, 24, 0.9);
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.project-modal-close:hover {
+    background-color: #7c9cff;
+
+    border-color: #7c9cff;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================
+   POPUP BILD
+========================= */
+
+.project-modal-image {
+    width: 100%;
+
+    height: 330px;
+
+    background-color: #181818;
+
+    overflow: hidden;
+}
+
+
+.project-modal-image img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================
+   POPUP TEXTBEREICH
+========================= */
+
+.project-modal-body {
+    padding: 32px;
+}
+
+
+/* Kategorie */
+
+.project-modal-category {
+    color: #7c9cff;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+
+/* Titel */
+
+.project-modal-body h2 {
+    color: #ffffff;
+
+    font-size: 30px;
+
+    margin-bottom: 16px;
+}
+
+
+/* Untertitel */
+
+.project-modal-body h3 {
+    color: #ffffff;
+
+    font-size: 18px;
+
+    margin-top: 28px;
+
+    margin-bottom: 12px;
+}
+
+
+/* Beschreibung */
+
+.project-modal-description,
+.project-modal-details {
+    color: #b8b8b8;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   POPUP TECHNOLOGIEN
+========================= */
+
+.project-modal-technologies {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+}
+
+
+.project-modal-technologies
+.project-tech {
+    background-color: #181818;
+
+    border-color: #3e4b61;
+
+    color: #dddddd;
+
+    padding: 7px 12px;
+}
+
+
+/* =========================
+   PROJEKT LINK
+========================= */
+
+.project-modal-link {
+    display: inline-block;
+
+    margin-top: 30px;
+
+    padding: 11px 18px;
+
+    background-color: #7c9cff;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.project-modal-link:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(124, 156, 255, 0.3);
+}
+
+
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
+
+body.light-mode
+.project-card {
+    background-color: #ffffff;
+
+    border-color: #d8dce5;
+}
+
+
+body.light-mode
+.project-content h3 {
+    color: #222222;
+}
+
+
+body.light-mode
+.project-description,
+body.light-mode
+.projects-intro {
+    color: #666666;
+}
+
+
+body.light-mode
+.project-tech {
+    background-color: #f3f4f7;
+
+    border-color: #d8dce5;
+
+    color: #444444;
+}
+
+
+body.light-mode
+.project-modal-content {
+    background-color: #ffffff;
+
+    border-color: #d8dce5;
+}
+
+
+body.light-mode
+.project-modal-body h2,
+body.light-mode
+.project-modal-body h3 {
+    color: #222222;
+}
+
+
+body.light-mode
+.project-modal-description,
+body.light-mode
+.project-modal-details {
+    color: #666666;
+}
+
+
+body.light-mode
+.project-modal-technologies
+.project-tech {
+    background-color: #f3f4f7;
+
+    border-color: #d8dce5;
+
+    color: #444444;
+}
+
+
+
 /* =========================
    TABLET
 ========================= */
@@ -207,7 +558,18 @@
         height: 260px;
     }
 
+
+    .project-modal-content {
+        max-width: 700px;
+    }
+
+
+    .project-modal-image {
+        height: 280px;
+    }
+
 }
+
 
 
 /* =========================
@@ -259,6 +621,54 @@
         font-size: 11px;
 
         padding: 5px 9px;
+    }
+
+
+
+    /* POPUP MOBILE */
+
+    .project-modal {
+        padding: 20px 10px;
+    }
+
+
+    .project-modal-content {
+        border-radius: 14px;
+    }
+
+
+    .project-modal-image {
+        height: 210px;
+    }
+
+
+    .project-modal-body {
+        padding: 22px 18px;
+    }
+
+
+    .project-modal-body h2 {
+        font-size: 25px;
+    }
+
+
+    .project-modal-body h3 {
+        font-size: 17px;
+    }
+
+
+    .project-modal-description,
+    .project-modal-details {
+        font-size: 13px;
+    }
+
+
+    .project-modal-close {
+        width: 36px;
+
+        height: 36px;
+
+        font-size: 24px;
     }
 
 }
