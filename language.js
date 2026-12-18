@@ -162,6 +162,29 @@ const translations = {
 
 
         /* =========================
+           PROJEKTE
+        ========================== */
+
+        pageTitleProjects:
+            "Erdi Qosi | Projekte",
+
+        projectsTitle:
+            "Projekte",
+
+        projectsIntro:
+            "Hier findest du eine Auswahl meiner bisherigen Projekte.",
+
+        projectTechnologies:
+            "Technologien",
+
+        projectAbout:
+            "Über das Projekt",
+
+        projectView:
+            "Projekt ansehen →",
+
+
+        /* =========================
            KONTAKT
         ========================== */
 
@@ -393,6 +416,29 @@ const translations = {
 
         frenchSkill:
             "FR French",
+
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        pageTitleProjects:
+            "Erdi Qosi | Projects",
+
+        projectsTitle:
+            "Projects",
+
+        projectsIntro:
+            "Here you can find a selection of my previous projects.",
+
+        projectTechnologies:
+            "Technologies",
+
+        projectAbout:
+            "About the project",
+
+        projectView:
+            "View project →",
 
 
         /* =========================
@@ -652,6 +698,29 @@ const translations = {
 
         frenchSkill:
             "FR Français",
+
+
+        /* =========================
+           PROJETS
+        ========================== */
+
+        pageTitleProjects:
+            "Erdi Qosi | Projets",
+
+        projectsTitle:
+            "Projets",
+
+        projectsIntro:
+            "Tu trouveras ici une sélection de mes projets réalisés jusqu'à présent.",
+
+        projectTechnologies:
+            "Technologies",
+
+        projectAbout:
+            "À propos du projet",
+
+        projectView:
+            "Voir le projet →",
 
 
         /* =========================
