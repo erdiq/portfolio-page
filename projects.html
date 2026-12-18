@@ -276,7 +276,9 @@
                     Kenntnisse
                 </a>
 
-                <a href="projects.html">
+                <a
+                    href="projects.html"
+                    data-i18n="projects">
                     Projekte
                 </a>
 
@@ -315,8 +317,6 @@
                 </p>
 
 
-                <!-- Projektkarten kommen später hier hinein -->
-
                 <div
                     class="projects-grid"
                     id="projects-grid">
@@ -327,6 +327,117 @@
 
 
         </main>
+
+    </div>
+
+
+
+    <!-- =========================
+         PROJEKT POPUP
+    ========================== -->
+
+    <div id="project-modal" class="project-modal">
+
+        <div class="project-modal-content">
+
+
+            <!-- SCHLIESSEN -->
+
+            <button
+                id="project-modal-close"
+                class="project-modal-close">
+                &times;
+            </button>
+
+
+
+            <!-- PROJEKTBILD -->
+
+            <div class="project-modal-image">
+
+                <img
+                    id="modal-project-image"
+                    src=""
+                    alt="Projektbild"
+                >
+
+            </div>
+
+
+
+            <!-- PROJEKTINHALT -->
+
+            <div class="project-modal-body">
+
+
+                <!-- KATEGORIE -->
+
+                <p
+                    id="modal-project-category"
+                    class="project-modal-category">
+                </p>
+
+
+
+                <!-- TITEL -->
+
+                <h2 id="modal-project-title">
+                    Projekt
+                </h2>
+
+
+
+                <!-- BESCHREIBUNG -->
+
+                <p
+                    id="modal-project-description"
+                    class="project-modal-description">
+                </p>
+
+
+
+                <!-- TECHNOLOGIEN -->
+
+                <h3>
+                    Technologien
+                </h3>
+
+                <div
+                    id="modal-project-technologies"
+                    class="project-modal-technologies">
+                </div>
+
+
+
+                <!-- DETAILS -->
+
+                <h3>
+                    Über das Projekt
+                </h3>
+
+                <p
+                    id="modal-project-details"
+                    class="project-modal-details">
+                </p>
+
+
+
+                <!-- LINK -->
+
+                <a
+                    id="modal-project-link"
+                    class="project-modal-link"
+                    href="#"
+                    target="_blank">
+
+                    Projekt ansehen →
+
+                </a>
+
+
+            </div>
+
+        </div>
 
     </div>
 
