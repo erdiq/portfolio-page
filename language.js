@@ -18,6 +18,7 @@ const translations = {
         about: "Über mich",
         resume: "Werdegang",
         skills: "Kenntnisse",
+        projects: "Projekte",
         contact: "Kontakt",
 
         language: "Sprache:",
@@ -246,6 +247,7 @@ const translations = {
         about: "About me",
         resume: "Resume",
         skills: "Skills",
+        projects: "Projects",
         contact: "Contact",
 
         language: "Language:",
@@ -490,6 +492,9 @@ const translations = {
 
         skills:
             "Compétences",
+
+        projects:
+            "Projets",
 
         contact:
             "Contact",
