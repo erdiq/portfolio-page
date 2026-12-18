@@ -1,1 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
 
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Erdi Qosi | Projekte</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="projects.css">
+
+    <link rel="stylesheet" href="theme.css">
+
+</head>
+
+
+<body>
+
+    <div class="portfolio-container">
+
+
+        <!-- =========================
+             LINKE SEITE
+        ========================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="profile-image">
+
+                <img
+                    src="images/EQ.jpg"
+                    alt="Profilbild von Erdi Qosi"
+                    id="profile-picture"
+                >
+
+            </div>
+
+
+            <!-- PROFILBILD POPUP -->
+
+            <div id="image-modal" class="image-modal">
+
+                <span
+                    id="close-modal"
+                    class="close-modal">
+                    &times;
+                </span>
+
+                <img
+                    class="modal-image"
+                    src="images/EQ.jpg"
+                    alt="Profilbild von Erdi Qosi"
+                >
+
+            </div>
+
+
+            <h1>
+                Erdi Qosi
+            </h1>
+
+
+            <p
+                class="profession"
+                data-i18n="profession">
+                Sachbearbeiter
+            </p>
+
+
+
+            <!-- =========================
+                 PROFIL-INFORMATIONEN
+            ========================== -->
+
+            <div class="profile-info">
+
+
+                <!-- ORT -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M12 21C12 21 19 15 19 9A7 7 0 1 0 5 9C5 15 12 21 12 21Z">
+                            </path>
+
+                            <circle
+                                cx="12"
+                                cy="9"
+                                r="2">
+                            </circle>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span data-i18n="location">
+                        Thun, Schweiz
+                    </span>
+
+                </div>
+
+
+
+                <!-- SPRACHEN -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9">
+                            </circle>
+
+                            <path d="M3 12H21"></path>
+
+                            <path
+                                d="M12 3C15 6 16 9 16 12C16 15 15 18 12 21">
+                            </path>
+
+                            <path
+                                d="M12 3C9 6 8 9 8 12C8 15 9 18 12 21">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <span>
+
+                        <span data-i18n="languagesLine1">
+                            Albanisch / Deutsch /
+                        </span>
+
+                        <br>
+
+                        <span data-i18n="languagesLine2">
+                            Englisch / Französisch
+                        </span>
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- GITHUB -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path
+                                d="M12 2C6.5 2 2 6.5 2 12C2 16.4 4.9 20.1 9 21.4">
+                            </path>
+
+                            <path
+                                d="M15 21.4C19.1 20.1 22 16.4 22 12C22 6.5 17.5 2 12 2">
+                            </path>
+
+                            <path
+                                d="M9 18C6.5 18.8 6 16.5 5 16">
+                            </path>
+
+                            <path
+                                d="M9 21V18.5C9 17.5 9.5 17 10 16.5">
+                            </path>
+
+                            <path
+                                d="M15 21V18.5C15 17.5 14.5 17 14 16.5">
+                            </path>
+
+                            <path
+                                d="M8 11C8 8 10 7 12 7C14 7 16 8 16 11C16 14 14 15 12 15C10 15 8 14 8 11Z">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <a
+                        href="https://github.com/erdiq"
+                        target="_blank">
+                        GitHub
+                    </a>
+
+                </div>
+
+
+
+                <!-- E-MAIL -->
+
+                <div class="info-item">
+
+                    <div class="info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2">
+                            </rect>
+
+                            <path
+                                d="M3 7L12 13L21 7">
+                            </path>
+
+                        </svg>
+
+                    </div>
+
+
+                    <a
+                        href="mailto:erdiqosi@gmail.com"
+                        data-i18n="email">
+                        E-Mail
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             RECHTE SEITE
+        ========================== -->
+
+        <main class="main-content">
+
+
+            <!-- =========================
+                 NAVIGATION
+            ========================== -->
+
+            <nav class="navbar">
+
+                <a
+                    href="index.html"
+                    data-i18n="about">
+                    Über mich
+                </a>
+
+                <a
+                    href="resume.html"
+                    data-i18n="resume">
+                    Werdegang
+                </a>
+
+                <a
+                    href="skills.html"
+                    data-i18n="skills">
+                    Kenntnisse
+                </a>
+
+                <a href="projects.html">
+                    Projekte
+                </a>
+
+                <a
+                    href="contact.html"
+                    data-i18n="contact">
+                    Kontakt
+                </a>
+
+
+                <button
+                    id="theme-toggle"
+                    class="theme-toggle">
+                    ☀️
+                </button>
+
+            </nav>
+
+
+
+            <!-- =========================
+                 PROJEKTE
+            ========================== -->
+
+            <section class="projects">
+
+                <h2>
+                    Projekte
+                </h2>
+
+                <div class="title-line"></div>
+
+
+                <p class="projects-intro">
+                    Hier findest du eine Auswahl meiner bisherigen Projekte.
+                </p>
+
+
+                <!-- Projektkarten kommen später hier hinein -->
+
+                <div
+                    class="projects-grid"
+                    id="projects-grid">
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-left">
+            © 2026 Erdi Qosi
+        </div>
+
+
+        <div class="footer-right">
+
+            <span
+                class="footer-language-text"
+                data-i18n="language">
+                Sprache:
+            </span>
+
+
+            <button
+                class="language-button"
+                data-lang="de"
+                title="Deutsch">
+
+                <img
+                    src="https://flagcdn.com/w40/de.png"
+                    alt="Deutsch">
+
+            </button>
+
+
+            <button
+                class="language-button"
+                data-lang="en"
+                title="English">
+
+                <img
+                    src="https://flagcdn.com/w40/gb.png"
+                    alt="English">
+
+            </button>
+
+
+            <button
+                class="language-button"
+                data-lang="fr"
+                title="Français">
+
+                <img
+                    src="https://flagcdn.com/w40/fr.png"
+                    alt="Français">
+
+            </button>
+
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="theme.js"></script>
+
+    <script src="image-popup.js"></script>
+
+    <script src="language.js"></script>
+
+    <script src="projects.js"></script>
+
+
+</body>
+
+</html>
