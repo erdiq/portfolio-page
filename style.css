@@ -76,7 +76,6 @@ body {
     margin-bottom: 20px;
 }
 
-object-position: center 35%;
 
 /* =========================
    NAME
@@ -553,6 +552,7 @@ object-position: center 35%;
 
 }
 
+
 /* =========================
    PROFILBILD POPUP
 ========================= */
@@ -649,12 +649,14 @@ object-position: center 35%;
 
 }
 
+
 /* =========================
    FOOTER
 ========================= */
 
 .footer {
     width: 100%;
+
     margin-top: 60px;
 
     padding: 30px 40px;
@@ -662,50 +664,94 @@ object-position: center 35%;
     border-top: 1px solid #333333;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 
     color: #aaaaaa;
+
     font-size: 15px;
 }
 
+
 .footer-right {
     display: flex;
+
     align-items: center;
+
     gap: 10px;
 }
+
+
+/* Sprachbuttons */
 
 .language-button {
     width: 46px;
     height: 38px;
 
     background-color: #181818;
+
     border: 1px solid #3a3a3a;
 
     border-radius: 8px;
 
-    font-size: 23px;
-
     cursor: pointer;
 
     transition: 0.3s;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
 }
+
+
+/* Flaggenbilder */
+
+.language-button img {
+    width: 28px;
+
+    height: 20px;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 2px;
+}
+
+
+/* Hover */
 
 .language-button:hover {
     border-color: #7c9cff;
+
     transform: translateY(-2px);
 }
 
+
+/* Aktive Sprache */
+
 .language-button.active {
     border-color: #7c9cff;
+
     background-color: #222b3d;
 }
 
+
+/* =========================
+   FOOTER HANDY
+========================= */
 
 @media (max-width: 600px) {
 
     .footer {
         flex-direction: column;
+
         gap: 20px;
 
         text-align: center;
