@@ -35,7 +35,16 @@ const contactTranslations = {
             "Wetterdaten konnten nicht geladen werden.",
 
         transportError:
-            "ÖV-Daten konnten nicht geladen werden."
+            "ÖV-Daten konnten nicht geladen werden.",
+
+        formSending:
+            "Nachricht wird gesendet...",
+
+        formSuccess:
+            "✅ Vielen Dank für deine Nachricht!",
+
+        formError:
+            "❌ Die Nachricht konnte nicht gesendet werden."
 
     },
 
@@ -61,7 +70,16 @@ const contactTranslations = {
             "Weather data could not be loaded.",
 
         transportError:
-            "Public transport data could not be loaded."
+            "Public transport data could not be loaded.",
+
+        formSending:
+            "Message is being sent...",
+
+        formSuccess:
+            "✅ Thank you for your message!",
+
+        formError:
+            "❌ The message could not be sent."
 
     },
 
@@ -87,7 +105,16 @@ const contactTranslations = {
             "Les données météo n'ont pas pu être chargées.",
 
         transportError:
-            "Les données des transports publics n'ont pas pu être chargées."
+            "Les données des transports publics n'ont pas pu être chargées.",
+
+        formSending:
+            "Le message est en cours d'envoi...",
+
+        formSuccess:
+            "✅ Merci pour ton message !",
+
+        formError:
+            "❌ Le message n'a pas pu être envoyé."
 
     }
 
@@ -166,9 +193,7 @@ function getTimeLocale() {
 function getWeatherDescription(code) {
 
     if (code === 0) {
-
         return getTranslation("clear");
-
     }
 
 
@@ -774,11 +799,6 @@ document.addEventListener(
     "languageChanged",
     function () {
 
-        /*
-        Wetter erneut anzeigen,
-        aber KEINE neue API-Abfrage.
-        */
-
         if (currentWeatherData) {
 
             displayWeather(
@@ -788,17 +808,98 @@ document.addEventListener(
         }
 
 
-
-        /*
-        ÖV erneut anzeigen,
-        aber KEINE neue API-Abfrage.
-        */
-
         if (
             transportData.length > 0
         ) {
 
             displayTransportPage();
+
+        }
+
+    }
+);
+
+
+
+/* =========================
+   KONTAKTFORMULAR SENDEN
+========================= */
+
+const contactForm =
+    document.getElementById(
+        "contact-form"
+    );
+
+
+const formStatus =
+    document.getElementById(
+        "form-status"
+    );
+
+
+const submitButton =
+    contactForm.querySelector(
+        'button[type="submit"]'
+    );
+
+
+contactForm.addEventListener(
+    "submit",
+    async function (event) {
+
+        event.preventDefault();
+
+
+        formStatus.textContent =
+            getTranslation(
+                "formSending"
+            );
+
+
+        submitButton.disabled =
+            true;
+
+
+        try {
+
+            await emailjs.sendForm(
+
+                "service_h1hj0tj",
+
+                "template_u8ffwys",
+
+                contactForm
+
+            );
+
+
+            formStatus.textContent =
+                getTranslation(
+                    "formSuccess"
+                );
+
+
+            contactForm.reset();
+
+
+        } catch (error) {
+
+            formStatus.textContent =
+                getTranslation(
+                    "formError"
+                );
+
+
+            console.error(
+                "EmailJS Fehler:",
+                error
+            );
+
+
+        } finally {
+
+            submitButton.disabled =
+                false;
 
         }
 
