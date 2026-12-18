@@ -27,7 +27,7 @@ const projects = [
         ],
 
         link:
-            "https://alphonsusziyam.github.io/portfolio-page/projects/looply"
+            "https://online-secondhand-7b02fb.pages.ti.bfh.ch/docs/"
     },
 
 
