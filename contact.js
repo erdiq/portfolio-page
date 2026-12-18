@@ -2,7 +2,7 @@ let transportData = [];
 let currentPage = 1;
 let currentWeatherData = null;
 
-const itemsPerPage = 3;
+const itemsPerPage = 5;
 
 const WEATHER_CACHE_TIME = 5 * 60 * 1000;
 const TRANSPORT_CACHE_TIME = 1 * 60 * 1000;
@@ -1865,7 +1865,7 @@ async function loadTransport() {
 
         "?station=Thun" +
 
-        "&limit=9";
+        "&limit=15";
 
 
     try {
