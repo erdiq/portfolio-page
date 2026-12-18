@@ -12,7 +12,10 @@ const projects = [
         category: "Web Application",
 
         description:
-            "Looply ist ein digitales Projekt, das ich im Rahmen meiner Ausbildung entwickelt habe.",
+            "Looply ist ein digitales Projekt, das im Rahmen meiner Ausbildung entwickelt wurde.",
+
+        details:
+            "Looply ist eine Webanwendung, bei der der Fokus auf einer modernen und benutzerfreundlichen digitalen Lösung liegt. Im Projekt wurden verschiedene Bereiche der Webentwicklung miteinander kombiniert und praktisch umgesetzt.",
 
         image:
             "images/looply.png",
@@ -21,7 +24,10 @@ const projects = [
             "HTML",
             "CSS",
             "JavaScript"
-        ]
+        ],
+
+        link:
+            "https://alphonsusziyam.github.io/portfolio-page/projects/looply"
     },
 
 
@@ -35,6 +41,9 @@ const projects = [
         description:
             "AquaCycle ist ein intelligentes Regenwasser-Bewässerungssystem für Fussballplätze. Die Lösung verbindet Regenwassernutzung, Sensorik, Wetterdaten und digitale Steuerung, um Trinkwasserverbrauch und Betriebskosten zu reduzieren.",
 
+        details:
+            "AquaCycle nutzt Regenwasser für die Bewässerung von Fussballplätzen. Sensoren und Wetterdaten unterstützen dabei eine bedarfsgerechte Bewässerung. Über eine digitale Oberfläche können unter anderem Tankfüllstand, Steuerung und Statistiken dargestellt werden.",
+
         image:
             "images/aquacycle.png",
 
@@ -43,7 +52,10 @@ const projects = [
             "IoT",
             "Sensorik",
             "Wetterdaten"
-        ]
+        ],
+
+        link:
+            "https://showroom-bcs.digisus-lab.ch/aqua-cycle-jeder-tropfen-zahlt-wir-zahlen-mit/"
     }
 
 ];
@@ -51,12 +63,66 @@ const projects = [
 
 
 /* =========================
-   PROJEKT GRID HOLEN
+   HTML-ELEMENTE
 ========================= */
 
 const projectsGrid =
     document.getElementById(
         "projects-grid"
+    );
+
+
+const projectModal =
+    document.getElementById(
+        "project-modal"
+    );
+
+
+const projectModalClose =
+    document.getElementById(
+        "project-modal-close"
+    );
+
+
+const modalProjectImage =
+    document.getElementById(
+        "modal-project-image"
+    );
+
+
+const modalProjectCategory =
+    document.getElementById(
+        "modal-project-category"
+    );
+
+
+const modalProjectTitle =
+    document.getElementById(
+        "modal-project-title"
+    );
+
+
+const modalProjectDescription =
+    document.getElementById(
+        "modal-project-description"
+    );
+
+
+const modalProjectTechnologies =
+    document.getElementById(
+        "modal-project-technologies"
+    );
+
+
+const modalProjectDetails =
+    document.getElementById(
+        "modal-project-details"
+    );
+
+
+const modalProjectLink =
+    document.getElementById(
+        "modal-project-link"
     );
 
 
@@ -259,7 +325,7 @@ function displayProjects() {
 
 
             /* =========================
-               ELEMENTE ZUSAMMENSETZEN
+               KARTE ZUSAMMENSETZEN
             ========================= */
 
             content.appendChild(
@@ -344,17 +410,185 @@ function openProject(projectId) {
     }
 
 
-    /*
-        Im nächsten Schritt wird hier
-        das Detailfenster geöffnet.
-    */
 
-    console.log(
-        "Projekt geöffnet:",
-        selectedProject.title
+    /* BILD */
+
+    modalProjectImage.src =
+        selectedProject.image;
+
+
+    modalProjectImage.alt =
+        selectedProject.title;
+
+
+
+    /* KATEGORIE */
+
+    modalProjectCategory.textContent =
+        selectedProject.category;
+
+
+
+    /* TITEL */
+
+    modalProjectTitle.textContent =
+        selectedProject.title;
+
+
+
+    /* BESCHREIBUNG */
+
+    modalProjectDescription.textContent =
+        selectedProject.description;
+
+
+
+    /* DETAILS */
+
+    modalProjectDetails.textContent =
+        selectedProject.details;
+
+
+
+    /* =========================
+       TECHNOLOGIEN
+    ========================= */
+
+    modalProjectTechnologies.innerHTML =
+        "";
+
+
+    selectedProject.technologies.forEach(
+        technology => {
+
+
+            const tech =
+                document.createElement(
+                    "span"
+                );
+
+
+            tech.classList.add(
+                "project-tech"
+            );
+
+
+            tech.textContent =
+                technology;
+
+
+            modalProjectTechnologies.appendChild(
+                tech
+            );
+
+        }
     );
 
+
+
+    /* =========================
+       LINK
+    ========================= */
+
+    modalProjectLink.href =
+        selectedProject.link;
+
+
+
+    /* =========================
+       POPUP ANZEIGEN
+    ========================= */
+
+    projectModal.classList.add(
+        "active"
+    );
+
+
+    /* Hintergrund nicht scrollen */
+
+    document.body.style.overflow =
+        "hidden";
+
 }
+
+
+
+/* =========================
+   PROJEKT SCHLIESSEN
+========================= */
+
+function closeProject() {
+
+    projectModal.classList.remove(
+        "active"
+    );
+
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+
+/* =========================
+   X BUTTON
+========================= */
+
+projectModalClose.addEventListener(
+    "click",
+    function () {
+
+        closeProject();
+
+    }
+);
+
+
+
+/* =========================
+   KLICK AUSSERHALB
+========================= */
+
+projectModal.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target ===
+            projectModal
+        ) {
+
+            closeProject();
+
+        }
+
+    }
+);
+
+
+
+/* =========================
+   ESC TASTE
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            projectModal.classList.contains(
+                "active"
+            )
+        ) {
+
+            closeProject();
+
+        }
+
+    }
+);
 
 
 
