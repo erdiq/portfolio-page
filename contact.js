@@ -15,7 +15,6 @@ const TRANSPORT_CACHE_TIME = 1 * 60 * 1000;
 const contactTranslations = {
 
     de: {
-
         clear: "Klar",
         partlyCloudy: "Teilweise bewölkt",
         fog: "Nebel",
@@ -26,7 +25,6 @@ const contactTranslations = {
         unknownWeather: "Unbekanntes Wetter",
 
         wind: "Wind",
-
         departure: "Abfahrt",
         platform: "Gleis",
         page: "Seite",
@@ -44,13 +42,26 @@ const contactTranslations = {
             "✅ Vielen Dank für deine Nachricht!",
 
         formError:
-            "❌ Die Nachricht konnte nicht gesendet werden."
+            "❌ Die Nachricht konnte nicht gesendet werden.",
 
+        chartTitle:
+            "Temperatur – nächste 12 Stunden",
+
+        chartLoading:
+            "Diagramm wird geladen...",
+
+        chartError:
+            "Temperaturdiagramm konnte nicht geladen werden.",
+
+        chartTemperature:
+            "Temperatur",
+
+        chartTime:
+            "Uhr"
     },
 
 
     en: {
-
         clear: "Clear",
         partlyCloudy: "Partly cloudy",
         fog: "Fog",
@@ -61,7 +72,6 @@ const contactTranslations = {
         unknownWeather: "Unknown weather",
 
         wind: "Wind",
-
         departure: "Departure",
         platform: "Platform",
         page: "Page",
@@ -79,13 +89,26 @@ const contactTranslations = {
             "✅ Thank you for your message!",
 
         formError:
-            "❌ The message could not be sent."
+            "❌ The message could not be sent.",
 
+        chartTitle:
+            "Temperature – next 12 hours",
+
+        chartLoading:
+            "Chart is loading...",
+
+        chartError:
+            "Temperature chart could not be loaded.",
+
+        chartTemperature:
+            "Temperature",
+
+        chartTime:
+            "h"
     },
 
 
     fr: {
-
         clear: "Dégagé",
         partlyCloudy: "Partiellement nuageux",
         fog: "Brouillard",
@@ -96,7 +119,6 @@ const contactTranslations = {
         unknownWeather: "Météo inconnue",
 
         wind: "Vent",
-
         departure: "Départ",
         platform: "Voie",
         page: "Page",
@@ -114,16 +136,29 @@ const contactTranslations = {
             "✅ Merci pour ton message !",
 
         formError:
-            "❌ Le message n'a pas pu être envoyé."
+            "❌ Le message n'a pas pu être envoyé.",
 
+        chartTitle:
+            "Température – prochaines 12 heures",
+
+        chartLoading:
+            "Chargement du graphique...",
+
+        chartError:
+            "Le graphique des températures n'a pas pu être chargé.",
+
+        chartTemperature:
+            "Température",
+
+        chartTime:
+            "h"
     }
 
 };
 
 
-
 /* =========================
-   AKTUELLE SPRACHE
+   SPRACHE
 ========================= */
 
 function getCurrentLanguage() {
@@ -132,11 +167,6 @@ function getCurrentLanguage() {
 
 }
 
-
-
-/* =========================
-   ÜBERSETZUNG HOLEN
-========================= */
 
 function getTranslation(key) {
 
@@ -159,11 +189,6 @@ function getTranslation(key) {
 }
 
 
-
-/* =========================
-   ZEITFORMAT
-========================= */
-
 function getTimeLocale() {
 
     const language =
@@ -171,19 +196,22 @@ function getTimeLocale() {
 
 
     if (language === "en") {
+
         return "en-GB";
+
     }
 
 
     if (language === "fr") {
+
         return "fr-CH";
+
     }
 
 
     return "de-CH";
 
 }
-
 
 
 /* =========================
@@ -193,14 +221,15 @@ function getTimeLocale() {
 function getWeatherDescription(code) {
 
     if (code === 0) {
+
         return getTranslation("clear");
+
     }
 
 
     if (
-        code === 1 ||
-        code === 2 ||
-        code === 3
+        code >= 1 &&
+        code <= 3
     ) {
 
         return getTranslation("partlyCloudy");
@@ -260,7 +289,6 @@ function getWeatherDescription(code) {
 }
 
 
-
 /* =========================
    WETTER ANZEIGEN
 ========================= */
@@ -284,27 +312,1051 @@ function displayWeather(data) {
 
 
     document
-        .getElementById("weather-temperature")
+        .getElementById(
+            "weather-temperature"
+        )
         .textContent =
-        temperature + " °C";
+        temperature +
+        " °C";
 
 
     document
-        .getElementById("weather-description")
+        .getElementById(
+            "weather-description"
+        )
         .textContent =
-        getWeatherDescription(weatherCode);
+        getWeatherDescription(
+            weatherCode
+        );
 
 
     document
-        .getElementById("weather-wind")
+        .getElementById(
+            "weather-wind"
+        )
         .textContent =
         getTranslation("wind") +
         ": " +
         wind +
         " km/h";
 
+
+    displayTemperatureChart(
+        data
+    );
+
 }
 
+
+/* =========================
+   STUNDENDATEN PRÜFEN
+========================= */
+
+function hasHourlyForecast(data) {
+
+    return Boolean(
+
+        data &&
+
+        data.hourly &&
+
+        Array.isArray(
+            data.hourly.time
+        ) &&
+
+        Array.isArray(
+            data.hourly.temperature_2m
+        ) &&
+
+        data.hourly.time.length >= 12 &&
+
+        data.hourly.temperature_2m.length >= 12
+
+    );
+
+}
+
+
+/* =========================
+   D3 TEMPERATURDIAGRAMM
+========================= */
+
+function displayTemperatureChart(data) {
+
+    const chartContainer =
+        document.getElementById(
+            "temperature-chart"
+        );
+
+
+    const chartStatus =
+        document.getElementById(
+            "temperature-chart-status"
+        );
+
+
+    const chartTitle =
+        document.getElementById(
+            "temperature-chart-title"
+        );
+
+
+    const tooltip =
+        document.getElementById(
+            "temperature-tooltip"
+        );
+
+
+    if (
+        !chartContainer ||
+        !chartStatus ||
+        !chartTitle
+    ) {
+
+        return;
+
+    }
+
+
+    chartTitle.textContent =
+        getTranslation(
+            "chartTitle"
+        );
+
+
+    chartStatus.textContent =
+        getTranslation(
+            "chartLoading"
+        );
+
+
+    chartContainer.innerHTML =
+        "";
+
+
+    if (
+        typeof d3 === "undefined" ||
+        !hasHourlyForecast(data)
+    ) {
+
+        chartStatus.textContent =
+            getTranslation(
+                "chartError"
+            );
+
+
+        return;
+
+    }
+
+
+    /*
+        Die nächsten 12 Stunden
+        aus den Open-Meteo-Daten.
+    */
+
+    const chartData =
+        data.hourly.time
+            .slice(
+                0,
+                12
+            )
+            .map(
+                (time, index) => {
+
+                    return {
+
+                        time:
+                            time,
+
+                        label:
+                            time.slice(
+                                11,
+                                16
+                            ),
+
+                        temperature:
+                            Number(
+                                data.hourly
+                                    .temperature_2m[index]
+                            )
+
+                    };
+
+                }
+            )
+            .filter(
+                item =>
+                    Number.isFinite(
+                        item.temperature
+                    )
+            );
+
+
+    if (
+        chartData.length === 0
+    ) {
+
+        chartStatus.textContent =
+            getTranslation(
+                "chartError"
+            );
+
+
+        return;
+
+    }
+
+
+    chartStatus.textContent =
+        "";
+
+
+    /*
+        Interne SVG-Grösse.
+        Durch viewBox ist das
+        Diagramm responsiv.
+    */
+
+    const width =
+        520;
+
+
+    const height =
+        270;
+
+
+    const margin = {
+
+        top:
+            20,
+
+        right:
+            20,
+
+        bottom:
+            45,
+
+        left:
+            55
+
+    };
+
+
+    const svg =
+        d3
+            .select(
+                chartContainer
+            )
+            .append(
+                "svg"
+            )
+            .attr(
+                "viewBox",
+                `0 0 ${width} ${height}`
+            )
+            .attr(
+                "preserveAspectRatio",
+                "xMidYMid meet"
+            )
+            .attr(
+                "role",
+                "img"
+            )
+            .attr(
+                "aria-label",
+                getTranslation(
+                    "chartTitle"
+                )
+            );
+
+
+    /* =========================
+       X-ACHSE
+    ========================= */
+
+    const x =
+        d3
+            .scalePoint()
+            .domain(
+
+                chartData.map(
+                    item =>
+                        item.label
+                )
+
+            )
+            .range([
+
+                margin.left,
+
+                width -
+                margin.right
+
+            ])
+            .padding(
+                0.3
+            );
+
+
+    /* =========================
+       Y-ACHSE
+    ========================= */
+
+    const minTemperature =
+        d3.min(
+
+            chartData,
+
+            item =>
+                item.temperature
+
+        );
+
+
+    const maxTemperature =
+        d3.max(
+
+            chartData,
+
+            item =>
+                item.temperature
+
+        );
+
+
+    const y =
+        d3
+            .scaleLinear()
+            .domain([
+
+                Math.floor(
+                    minTemperature -
+                    1
+                ),
+
+                Math.ceil(
+                    maxTemperature +
+                    1
+                )
+
+            ])
+            .nice()
+            .range([
+
+                height -
+                margin.bottom,
+
+                margin.top
+
+            ]);
+
+
+    /* =========================
+       HINTERGRUNDLINIEN
+    ========================= */
+
+    svg
+        .append(
+            "g"
+        )
+        .attr(
+            "class",
+            "temperature-grid"
+        )
+        .attr(
+            "transform",
+            `translate(${margin.left},0)`
+        )
+        .call(
+
+            d3
+                .axisLeft(
+                    y
+                )
+                .ticks(
+                    5
+                )
+                .tickSize(
+
+                    -(
+                        width -
+                        margin.left -
+                        margin.right
+                    )
+
+                )
+                .tickFormat(
+                    ""
+                )
+
+        )
+        .call(
+
+            grid =>
+
+                grid
+                    .select(
+                        ".domain"
+                    )
+                    .remove()
+
+        );
+
+
+    /* =========================
+       X-ACHSEN-BESCHRIFTUNG
+    ========================= */
+
+    const visibleLabels =
+        chartData
+            .filter(
+
+                (
+                    item,
+                    index
+                ) =>
+
+                    index %
+                    2 ===
+                    0
+
+            )
+            .map(
+
+                item =>
+                    item.label
+
+            );
+
+
+    svg
+        .append(
+            "g"
+        )
+        .attr(
+            "class",
+            "temperature-axis"
+        )
+        .attr(
+            "transform",
+            `translate(0,${height - margin.bottom})`
+        )
+        .call(
+
+            d3
+                .axisBottom(
+                    x
+                )
+                .tickValues(
+                    visibleLabels
+                )
+
+        );
+
+
+    /* =========================
+       Y-ACHSEN-BESCHRIFTUNG
+    ========================= */
+
+    svg
+        .append(
+            "g"
+        )
+        .attr(
+            "class",
+            "temperature-axis"
+        )
+        .attr(
+            "transform",
+            `translate(${margin.left},0)`
+        )
+        .call(
+
+            d3
+                .axisLeft(
+                    y
+                )
+                .ticks(
+                    5
+                )
+                .tickFormat(
+
+                    value =>
+                        value +
+                        " °C"
+
+                )
+
+        );
+
+
+    /* =========================
+       FARBVERLAUF
+    ========================= */
+
+    const gradient =
+        svg
+            .append(
+                "defs"
+            )
+            .append(
+                "linearGradient"
+            )
+            .attr(
+                "id",
+                "temperature-area-gradient"
+            )
+            .attr(
+                "x1",
+                "0%"
+            )
+            .attr(
+                "y1",
+                "0%"
+            )
+            .attr(
+                "x2",
+                "0%"
+            )
+            .attr(
+                "y2",
+                "100%"
+            );
+
+
+    gradient
+        .append(
+            "stop"
+        )
+        .attr(
+            "offset",
+            "0%"
+        )
+        .attr(
+            "stop-color",
+            "#7c9cff"
+        )
+        .attr(
+            "stop-opacity",
+            0.35
+        );
+
+
+    gradient
+        .append(
+            "stop"
+        )
+        .attr(
+            "offset",
+            "100%"
+        )
+        .attr(
+            "stop-color",
+            "#7c9cff"
+        )
+        .attr(
+            "stop-opacity",
+            0.02
+        );
+
+
+    /* =========================
+       FLÄCHE UNTER DER LINIE
+    ========================= */
+
+    const area =
+        d3
+            .area()
+            .x(
+
+                item =>
+                    x(
+                        item.label
+                    )
+
+            )
+            .y0(
+
+                height -
+                margin.bottom
+
+            )
+            .y1(
+
+                item =>
+                    y(
+                        item.temperature
+                    )
+
+            )
+            .curve(
+                d3.curveMonotoneX
+            );
+
+
+    svg
+        .append(
+            "path"
+        )
+        .datum(
+            chartData
+        )
+        .attr(
+            "class",
+            "temperature-area"
+        )
+        .attr(
+            "fill",
+            "url(#temperature-area-gradient)"
+        )
+        .attr(
+            "d",
+            area
+        );
+
+
+    /* =========================
+       TEMPERATURLINIE
+    ========================= */
+
+    const line =
+        d3
+            .line()
+            .x(
+
+                item =>
+                    x(
+                        item.label
+                    )
+
+            )
+            .y(
+
+                item =>
+                    y(
+                        item.temperature
+                    )
+
+            )
+            .curve(
+                d3.curveMonotoneX
+            );
+
+
+    const path =
+        svg
+            .append(
+                "path"
+            )
+            .datum(
+                chartData
+            )
+            .attr(
+                "class",
+                "temperature-line"
+            )
+            .attr(
+                "fill",
+                "none"
+            )
+            .attr(
+                "stroke",
+                "#7c9cff"
+            )
+            .attr(
+                "stroke-width",
+                3
+            )
+            .attr(
+                "stroke-linecap",
+                "round"
+            )
+            .attr(
+                "stroke-linejoin",
+                "round"
+            )
+            .attr(
+                "d",
+                line
+            );
+
+
+    /* =========================
+       ANIMATION
+    ========================= */
+
+    const totalLength =
+        path
+            .node()
+            .getTotalLength();
+
+
+    path
+        .attr(
+            "stroke-dasharray",
+            `${totalLength} ${totalLength}`
+        )
+        .attr(
+            "stroke-dashoffset",
+            totalLength
+        )
+        .transition()
+        .duration(
+            900
+        )
+        .attr(
+            "stroke-dashoffset",
+            0
+        );
+
+
+    /* =========================
+       TOOLTIP VORBEREITEN
+    ========================= */
+
+    const chartSection =
+        chartContainer.closest(
+            ".temperature-chart-section"
+        );
+
+
+    if (
+        chartSection
+    ) {
+
+        chartSection.style.position =
+            "relative";
+
+    }
+
+
+    if (
+        tooltip
+    ) {
+
+        tooltip.style.position =
+            "absolute";
+
+        tooltip.style.display =
+            "none";
+
+        tooltip.style.pointerEvents =
+            "none";
+
+    }
+
+
+    /* =========================
+       SICHTBARE PUNKTE
+    ========================= */
+
+    svg
+        .selectAll(
+            ".temperature-point"
+        )
+        .data(
+            chartData
+        )
+        .enter()
+        .append(
+            "circle"
+        )
+        .attr(
+            "class",
+            "temperature-point"
+        )
+        .attr(
+
+            "cx",
+
+            item =>
+                x(
+                    item.label
+                )
+
+        )
+        .attr(
+
+            "cy",
+
+            item =>
+                y(
+                    item.temperature
+                )
+
+        )
+        .attr(
+            "r",
+            5
+        )
+        .attr(
+            "fill",
+            "#7c9cff"
+        )
+        .attr(
+            "stroke",
+            "#ffffff"
+        )
+        .attr(
+            "stroke-width",
+            2
+        )
+        .style(
+            "opacity",
+            0
+        )
+        .transition()
+        .delay(
+
+            (
+                item,
+                index
+            ) =>
+                index *
+                60
+
+        )
+        .duration(
+            300
+        )
+        .style(
+            "opacity",
+            1
+        );
+
+
+    /* =========================
+       HOVER-BEREICHE
+    ========================= */
+
+    svg
+        .selectAll(
+            ".temperature-hover-point"
+        )
+        .data(
+            chartData
+        )
+        .enter()
+        .append(
+            "circle"
+        )
+        .attr(
+            "class",
+            "temperature-hover-point"
+        )
+        .attr(
+
+            "cx",
+
+            item =>
+                x(
+                    item.label
+                )
+
+        )
+        .attr(
+
+            "cy",
+
+            item =>
+                y(
+                    item.temperature
+                )
+
+        )
+        .attr(
+            "r",
+            14
+        )
+        .attr(
+            "fill",
+            "transparent"
+        )
+        .style(
+            "cursor",
+            "pointer"
+        )
+        .on(
+
+            "mouseenter",
+
+            function (
+                event,
+                item
+            ) {
+
+                showTemperatureTooltip(
+
+                    event,
+
+                    item,
+
+                    chartContainer,
+
+                    chartSection,
+
+                    tooltip
+
+                );
+
+            }
+
+        )
+        .on(
+
+            "mousemove",
+
+            function (
+                event,
+                item
+            ) {
+
+                showTemperatureTooltip(
+
+                    event,
+
+                    item,
+
+                    chartContainer,
+
+                    chartSection,
+
+                    tooltip
+
+                );
+
+            }
+
+        )
+        .on(
+
+            "mouseleave",
+
+            function () {
+
+                if (
+                    tooltip
+                ) {
+
+                    tooltip.style.display =
+                        "none";
+
+                }
+
+            }
+
+        );
+
+}
+
+
+/* =========================
+   D3 TOOLTIP
+========================= */
+
+function showTemperatureTooltip(
+    event,
+    item,
+    chartContainer,
+    chartSection,
+    tooltip
+) {
+
+    if (
+        !tooltip
+    ) {
+
+        return;
+
+    }
+
+
+    const chartBox =
+        chartContainer
+            .getBoundingClientRect();
+
+
+    const sectionBox =
+        chartSection
+
+            ? chartSection
+                .getBoundingClientRect()
+
+            : chartBox;
+
+
+    const pointer =
+        d3.pointer(
+
+            event,
+
+            chartContainer
+
+        );
+
+
+    const timeText =
+        item.label +
+        " " +
+        getTranslation(
+            "chartTime"
+        );
+
+
+    tooltip.innerHTML =
+
+        "<strong>" +
+
+        timeText +
+
+        "</strong><br>" +
+
+        getTranslation(
+            "chartTemperature"
+        ) +
+
+        ": " +
+
+        item.temperature +
+
+        " °C";
+
+
+    tooltip.style.display =
+        "block";
+
+
+    tooltip.style.left =
+
+        (
+            pointer[0] +
+
+            chartBox.left -
+
+            sectionBox.left +
+
+            12
+        ) +
+
+        "px";
+
+
+    tooltip.style.top =
+
+        (
+            pointer[1] +
+
+            chartBox.top -
+
+            sectionBox.top -
+
+            20
+        ) +
+
+        "px";
+
+}
 
 
 /* =========================
@@ -314,36 +1366,75 @@ function displayWeather(data) {
 async function loadWeather() {
 
     const cachedWeather =
-        localStorage.getItem("weatherData");
+        localStorage.getItem(
+            "weatherData"
+        );
 
 
     const cachedTimestamp =
-        localStorage.getItem("weatherTimestamp");
+        localStorage.getItem(
+            "weatherTimestamp"
+        );
 
 
     if (
         cachedWeather &&
         cachedTimestamp &&
-        Date.now() - Number(cachedTimestamp)
-            < WEATHER_CACHE_TIME
+        Date.now() -
+        Number(
+            cachedTimestamp
+        ) <
+        WEATHER_CACHE_TIME
     ) {
 
         try {
 
             const data =
-                JSON.parse(cachedWeather);
+                JSON.parse(
+                    cachedWeather
+                );
 
 
-            displayWeather(data);
+            /*
+                Alter Cache ohne
+                Stundendaten wird
+                automatisch verworfen.
+            */
+
+            if (
+                hasHourlyForecast(
+                    data
+                )
+            ) {
+
+                displayWeather(
+                    data
+                );
 
 
-            return;
+                return;
 
-        } catch (error) {
+            }
+
 
             localStorage.removeItem(
                 "weatherData"
             );
+
+
+            localStorage.removeItem(
+                "weatherTimestamp"
+            );
+
+
+        } catch (
+            error
+        ) {
+
+            localStorage.removeItem(
+                "weatherData"
+            );
+
 
             localStorage.removeItem(
                 "weatherTimestamp"
@@ -354,25 +1445,45 @@ async function loadWeather() {
     }
 
 
+    /*
+        AKTUELLES WETTER
+        +
+        12-STUNDEN-PROGNOSE
+    */
 
     const weatherURL =
+
         "https://api.open-meteo.com/v1/forecast" +
+
         "?latitude=46.758" +
+
         "&longitude=7.628" +
+
         "&current=temperature_2m,weather_code,wind_speed_10m" +
+
+        "&hourly=temperature_2m" +
+
+        "&forecast_hours=12" +
+
         "&timezone=Europe%2FZurich";
 
 
     try {
 
         const response =
-            await fetch(weatherURL);
+            await fetch(
+                weatherURL
+            );
 
 
-        if (!response.ok) {
+        if (
+            !response.ok
+        ) {
 
             throw new Error(
-                getTranslation("weatherError")
+                getTranslation(
+                    "weatherError"
+                )
             );
 
         }
@@ -383,50 +1494,86 @@ async function loadWeather() {
 
 
         localStorage.setItem(
+
             "weatherData",
-            JSON.stringify(data)
+
+            JSON.stringify(
+                data
+            )
+
         );
 
 
         localStorage.setItem(
+
             "weatherTimestamp",
-            Date.now().toString()
+
+            Date.now()
+                .toString()
+
         );
 
 
-        displayWeather(data);
+        displayWeather(
+            data
+        );
 
 
-    } catch (error) {
+    } catch (
+        error
+    ) {
 
         document
             .getElementById(
                 "weather-temperature"
             )
             .textContent =
-            getTranslation("weatherError");
+            getTranslation(
+                "weatherError"
+            );
 
 
         document
             .getElementById(
                 "weather-description"
             )
-            .textContent = "";
+            .textContent =
+            "";
 
 
         document
             .getElementById(
                 "weather-wind"
             )
-            .textContent = "";
+            .textContent =
+            "";
 
 
-        console.error(error);
+        const chartStatus =
+            document.getElementById(
+                "temperature-chart-status"
+            );
+
+
+        if (
+            chartStatus
+        ) {
+
+            chartStatus.textContent =
+                getTranslation(
+                    "chartError"
+                );
+
+        }
+
+
+        console.error(
+            error
+        );
 
     }
 
 }
-
 
 
 /* =========================
@@ -441,27 +1588,39 @@ function displayTransportPage() {
         );
 
 
-    transportContainer.innerHTML = "";
+    transportContainer.innerHTML =
+        "";
 
 
     const start =
-        (currentPage - 1) *
+
+        (
+            currentPage -
+            1
+        ) *
+
         itemsPerPage;
 
 
     const end =
+
         start +
+
         itemsPerPage;
 
 
     const pageConnections =
         transportData.slice(
+
             start,
+
             end
+
         );
 
 
     pageConnections.forEach(
+
         connection => {
 
             const departure =
@@ -472,16 +1631,24 @@ function displayTransportPage() {
 
             const departureTime =
                 departure.toLocaleTimeString(
+
                     getTimeLocale(),
+
                     {
-                        hour: "2-digit",
-                        minute: "2-digit"
+                        hour:
+                            "2-digit",
+
+                        minute:
+                            "2-digit"
                     }
+
                 );
 
 
             const platform =
+
                 connection.stop.platform ||
+
                 "–";
 
 
@@ -508,12 +1675,16 @@ function displayTransportPage() {
 
 
             title.textContent =
-                connection.category +
-                " " +
-                connection.number +
-                " → " +
-                connection.to;
 
+                connection.category +
+
+                " " +
+
+                connection.number +
+
+                " → " +
+
+                connection.to;
 
 
             const details =
@@ -528,18 +1699,24 @@ function displayTransportPage() {
 
 
             details.textContent =
+
                 getTranslation(
                     "departure"
                 ) +
+
                 ": " +
+
                 departureTime +
+
                 " | " +
+
                 getTranslation(
                     "platform"
                 ) +
-                ": " +
-                platform;
 
+                ": " +
+
+                platform;
 
 
             item.appendChild(
@@ -557,16 +1734,24 @@ function displayTransportPage() {
             );
 
         }
+
     );
 
 
-
     const totalPages =
-        Math.ceil(
-            transportData.length /
-            itemsPerPage
-        );
+        Math.max(
 
+            1,
+
+            Math.ceil(
+
+                transportData.length /
+
+                itemsPerPage
+
+            )
+
+        );
 
 
     document
@@ -574,12 +1759,18 @@ function displayTransportPage() {
             "page-info"
         )
         .textContent =
-        getTranslation("page") +
-        " " +
-        currentPage +
-        " / " +
-        totalPages;
 
+        getTranslation(
+            "page"
+        ) +
+
+        " " +
+
+        currentPage +
+
+        " / " +
+
+        totalPages;
 
 
     document
@@ -587,8 +1778,9 @@ function displayTransportPage() {
             "prev-page"
         )
         .disabled =
-        currentPage === 1;
 
+        currentPage ===
+        1;
 
 
     document
@@ -596,10 +1788,11 @@ function displayTransportPage() {
             "next-page"
         )
         .disabled =
-        currentPage === totalPages;
+
+        currentPage ===
+        totalPages;
 
 }
-
 
 
 /* =========================
@@ -623,8 +1816,11 @@ async function loadTransport() {
     if (
         cachedTransport &&
         cachedTimestamp &&
-        Date.now() - Number(cachedTimestamp)
-            < TRANSPORT_CACHE_TIME
+        Date.now() -
+        Number(
+            cachedTimestamp
+        ) <
+        TRANSPORT_CACHE_TIME
     ) {
 
         try {
@@ -635,7 +1831,8 @@ async function loadTransport() {
                 );
 
 
-            currentPage = 1;
+            currentPage =
+                1;
 
 
             displayTransportPage();
@@ -643,7 +1840,10 @@ async function loadTransport() {
 
             return;
 
-        } catch (error) {
+
+        } catch (
+            error
+        ) {
 
             localStorage.removeItem(
                 "transportData"
@@ -659,10 +1859,12 @@ async function loadTransport() {
     }
 
 
-
     const transportURL =
+
         "https://transport.opendata.ch/v1/stationboard" +
+
         "?station=Thun" +
+
         "&limit=9";
 
 
@@ -674,12 +1876,16 @@ async function loadTransport() {
             );
 
 
-        if (!response.ok) {
+        if (
+            !response.ok
+        ) {
 
             throw new Error(
+
                 getTranslation(
                     "transportError"
                 )
+
             );
 
         }
@@ -694,43 +1900,55 @@ async function loadTransport() {
 
 
         localStorage.setItem(
+
             "transportData",
+
             JSON.stringify(
                 transportData
             )
+
         );
 
 
         localStorage.setItem(
+
             "transportTimestamp",
-            Date.now().toString()
+
+            Date.now()
+                .toString()
+
         );
 
 
-        currentPage = 1;
+        currentPage =
+            1;
 
 
         displayTransportPage();
 
 
-    } catch (error) {
+    } catch (
+        error
+    ) {
 
         document
             .getElementById(
                 "transport-data"
             )
             .textContent =
+
             getTranslation(
                 "transportError"
             );
 
 
-        console.error(error);
+        console.error(
+            error
+        );
 
     }
 
 }
-
 
 
 /* =========================
@@ -738,12 +1956,19 @@ async function loadTransport() {
 ========================= */
 
 document
-    .getElementById("prev-page")
+    .getElementById(
+        "prev-page"
+    )
     .addEventListener(
+
         "click",
+
         function () {
 
-            if (currentPage > 1) {
+            if (
+                currentPage >
+                1
+            ) {
 
                 currentPage--;
 
@@ -753,8 +1978,8 @@ document
             }
 
         }
-    );
 
+    );
 
 
 /* =========================
@@ -762,15 +1987,22 @@ document
 ========================= */
 
 document
-    .getElementById("next-page")
+    .getElementById(
+        "next-page"
+    )
     .addEventListener(
+
         "click",
+
         function () {
 
             const totalPages =
                 Math.ceil(
+
                     transportData.length /
+
                     itemsPerPage
+
                 );
 
 
@@ -787,8 +2019,8 @@ document
             }
 
         }
-    );
 
+    );
 
 
 /* =========================
@@ -796,10 +2028,20 @@ document
 ========================= */
 
 document.addEventListener(
+
     "languageChanged",
+
     function () {
 
-        if (currentWeatherData) {
+        /*
+            Wetter und Diagramm
+            neu anzeigen,
+            aber KEINE neue API-Abfrage.
+        */
+
+        if (
+            currentWeatherData
+        ) {
 
             displayWeather(
                 currentWeatherData
@@ -808,8 +2050,14 @@ document.addEventListener(
         }
 
 
+        /*
+            ÖV neu anzeigen,
+            aber KEINE neue API-Abfrage.
+        */
+
         if (
-            transportData.length > 0
+            transportData.length >
+            0
         ) {
 
             displayTransportPage();
@@ -817,8 +2065,8 @@ document.addEventListener(
         }
 
     }
-);
 
+);
 
 
 /* =========================
@@ -844,8 +2092,12 @@ const submitButton =
 
 
 contactForm.addEventListener(
+
     "submit",
-    async function (event) {
+
+    async function (
+        event
+    ) {
 
         event.preventDefault();
 
@@ -882,7 +2134,9 @@ contactForm.addEventListener(
             contactForm.reset();
 
 
-        } catch (error) {
+        } catch (
+            error
+        ) {
 
             formStatus.textContent =
                 getTranslation(
@@ -891,8 +2145,11 @@ contactForm.addEventListener(
 
 
             console.error(
+
                 "EmailJS Fehler:",
+
                 error
+
             );
 
 
@@ -904,8 +2161,8 @@ contactForm.addEventListener(
         }
 
     }
-);
 
+);
 
 
 /* =========================
@@ -923,7 +2180,6 @@ async function loadLiveData() {
     ]);
 
 }
-
 
 
 /* =========================
