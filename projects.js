@@ -16,6 +16,7 @@ const projects = [
             "https://online-secondhand-7b02fb.pages.ti.bfh.ch/docs/",
 
         technologies: {
+
             de: [
                 "HTML",
                 "CSS",
@@ -33,6 +34,7 @@ const projects = [
                 "CSS",
                 "JavaScript"
             ]
+
         },
 
         translations: {
@@ -40,13 +42,13 @@ const projects = [
             de: {
 
                 category:
-                    "Web Application",
+                    "Webanwendung",
 
                 description:
                     "Looply ist ein digitales Projekt, das im Rahmen meiner Ausbildung entwickelt wurde.",
 
                 details:
-                    "Looply ist eine Webanwendung mit Fokus auf einer modernen und benutzerfreundlichen digitalen Lösung. Im Projekt wurden verschiedene Bereiche der Webentwicklung miteinander kombiniert und praktisch umgesetzt."
+                    "Looply ist eine Webanwendung, bei der der Fokus auf einer modernen und benutzerfreundlichen digitalen Lösung liegt. Im Projekt wurden verschiedene Bereiche der Webentwicklung miteinander kombiniert und praktisch umgesetzt."
 
             },
 
@@ -60,7 +62,7 @@ const projects = [
                     "Looply is a digital project that was developed as part of my education.",
 
                 details:
-                    "Looply is a web application focused on providing a modern and user-friendly digital solution. The project combines different areas of web development and applies them in practice."
+                    "Looply is a web application focused on a modern and user-friendly digital solution. The project combines different areas of web development and puts them into practice."
 
             },
 
@@ -141,7 +143,7 @@ const projects = [
                     "Smart City / Environmental Data",
 
                 description:
-                    "AquaCycle is an intelligent rainwater irrigation system for football pitches. The solution combines rainwater usage, sensors, weather data and digital control to reduce drinking water consumption and operating costs.",
+                    "AquaCycle is an intelligent rainwater irrigation system for football pitches. The solution combines rainwater use, sensors, weather data and digital control to reduce drinking water consumption and operating costs.",
 
                 details:
                     "AquaCycle uses rainwater to irrigate football pitches. Sensors and weather data support irrigation according to actual needs. A digital interface can display information such as the tank level, controls and statistics."
@@ -155,7 +157,7 @@ const projects = [
                     "Smart City / Données environnementales",
 
                 description:
-                    "AquaCycle est un système intelligent d'irrigation à l'eau de pluie pour les terrains de football. La solution combine l'utilisation de l'eau de pluie, des capteurs, des données météorologiques et une commande numérique.",
+                    "AquaCycle est un système intelligent d'irrigation à l'eau de pluie pour les terrains de football. La solution combine l'utilisation de l'eau de pluie, des capteurs, des données météorologiques et une commande numérique afin de réduire la consommation d'eau potable et les coûts d'exploitation.",
 
                 details:
                     "AquaCycle utilise l'eau de pluie pour irriguer les terrains de football. Les capteurs et les données météorologiques permettent une irrigation adaptée aux besoins. Une interface numérique permet notamment d'afficher le niveau du réservoir, les commandes et les statistiques."
@@ -280,7 +282,7 @@ function getMoreText() {
 
 
 /* =========================
-   PROJEKTKARTEN ERSTELLEN
+   PROJEKTKARTEN
 ========================= */
 
 function displayProjects() {
@@ -308,9 +310,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               KARTE
-            ========================= */
+            /* KARTE */
 
             const card =
                 document.createElement(
@@ -323,14 +323,8 @@ function displayProjects() {
             );
 
 
-            card.dataset.projectId =
-                project.id;
 
-
-
-            /* =========================
-               BILD
-            ========================= */
+            /* BILD */
 
             const imageContainer =
                 document.createElement(
@@ -363,9 +357,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               INHALT
-            ========================= */
+            /* INHALT */
 
             const content =
                 document.createElement(
@@ -428,9 +420,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               TECHNOLOGIEN
-            ========================= */
+            /* TECHNOLOGIEN */
 
             const technologies =
                 document.createElement(
@@ -471,9 +461,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               MEHR ERFAHREN
-            ========================= */
+            /* MEHR ERFAHREN */
 
             const openText =
                 document.createElement(
@@ -491,9 +479,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               KARTE ZUSAMMENSETZEN
-            ========================= */
+            /* ZUSAMMENSETZEN */
 
             content.appendChild(
                 title
@@ -536,9 +522,7 @@ function displayProjects() {
 
 
 
-            /* =========================
-               KLICK AUF PROJEKT
-            ========================= */
+            /* PROJEKT ÖFFNEN */
 
             card.addEventListener(
                 "click",
@@ -562,8 +546,7 @@ function displayProjects() {
    AKTIVES PROJEKT
 ========================= */
 
-let activeProjectId =
-    null;
+let activeProjectId = null;
 
 
 
@@ -607,9 +590,7 @@ function openProject(projectId) {
 
 
 
-    /* =========================
-       BILD
-    ========================= */
+    /* BILD */
 
     modalProjectImage.src =
         selectedProject.image;
@@ -620,45 +601,35 @@ function openProject(projectId) {
 
 
 
-    /* =========================
-       KATEGORIE
-    ========================= */
+    /* KATEGORIE */
 
     modalProjectCategory.textContent =
         projectText.category;
 
 
 
-    /* =========================
-       TITEL
-    ========================= */
+    /* TITEL */
 
     modalProjectTitle.textContent =
         selectedProject.title;
 
 
 
-    /* =========================
-       BESCHREIBUNG
-    ========================= */
+    /* BESCHREIBUNG */
 
     modalProjectDescription.textContent =
         projectText.description;
 
 
 
-    /* =========================
-       DETAILS
-    ========================= */
+    /* DETAILS */
 
     modalProjectDetails.textContent =
         projectText.details;
 
 
 
-    /* =========================
-       TECHNOLOGIEN
-    ========================= */
+    /* TECHNOLOGIEN */
 
     modalProjectTechnologies.innerHTML =
         "";
@@ -692,18 +663,14 @@ function openProject(projectId) {
 
 
 
-    /* =========================
-       LINK
-    ========================= */
+    /* LINK */
 
     modalProjectLink.href =
         selectedProject.link;
 
 
 
-    /* =========================
-       POPUP ANZEIGEN
-    ========================= */
+    /* POPUP ÖFFNEN */
 
     projectModal.classList.add(
         "active"
@@ -809,16 +776,13 @@ document.addEventListener(
     function () {
 
 
-        /* Projektkarten übersetzen */
+        /* Karten übersetzen */
 
         displayProjects();
 
 
 
-        /*
-            Falls ein Popup geöffnet ist,
-            wird auch dieses übersetzt.
-        */
+        /* Geöffnetes Popup übersetzen */
 
         if (
             activeProjectId &&
