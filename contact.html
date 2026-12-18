@@ -442,6 +442,11 @@
                     </button>
 
 
+                    <!-- STATUSMELDUNG -->
+
+                    <p id="form-status"></p>
+
+
                 </form>
 
 
@@ -630,13 +635,30 @@
     ========================== -->
 
 
-    <!-- Formular / API -->
+    <!-- EMAILJS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js">
+    </script>
+
+
+    <script>
+
+        emailjs.init({
+            publicKey: "S-TLSkyIClQeqlfWp"
+        });
+
+    </script>
+
+
+
+    <!-- FORMULAR / API -->
 
     <script src="contact.js"></script>
 
 
 
-    <!-- Leaflet -->
+    <!-- LEAFLET -->
 
     <script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
@@ -644,7 +666,7 @@
 
 
 
-    <!-- Karte -->
+    <!-- KARTE -->
 
     <script>
 
