@@ -492,7 +492,7 @@
                              WETTER
                         ========================== -->
 
-                        <div class="live-card">
+                        <div class="live-card weather-card">
 
 
                             <h4 data-i18n="weatherTitle">
@@ -509,6 +509,65 @@
 
 
                             <p id="weather-wind"></p>
+
+
+
+                            <!-- =========================
+                                 D3 TEMPERATURDIAGRAMM
+                            ========================== -->
+
+                            <div class="temperature-chart-section">
+
+
+                                <h5
+                                    id="temperature-chart-title"
+                                    data-i18n="temperatureChartTitle">
+                                    Temperatur – nächste 12 Stunden
+                                </h5>
+
+
+                                <!-- Ladehinweis -->
+
+                                <p
+                                    id="temperature-chart-status"
+                                    class="temperature-chart-status">
+                                    Diagramm wird geladen...
+                                </p>
+
+
+                                <!--
+                                    D3.js erstellt hier später
+                                    automatisch das SVG-Diagramm.
+                                -->
+
+                                <div
+                                    id="temperature-chart"
+                                    class="temperature-chart">
+                                </div>
+
+
+                                <!--
+                                    Tooltip erscheint beim
+                                    Darüberfahren über einen Punkt.
+                                -->
+
+                                <div
+                                    id="temperature-tooltip"
+                                    class="temperature-tooltip">
+                                </div>
+
+
+                                <!-- Third-Party Hinweis -->
+
+                                <p class="chart-credit">
+                                    Powered by
+                                    <span>Open-Meteo</span>
+                                    &amp;
+                                    <span>D3.js</span>
+                                </p>
+
+
+                            </div>
 
 
                         </div>
@@ -671,7 +730,17 @@
 
 
 
-    <!-- FORMULAR / API -->
+    <!-- =========================
+         D3.JS
+    ========================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/d3@7">
+    </script>
+
+
+
+    <!-- FORMULAR / API / D3 -->
 
     <script src="contact.js"></script>
 
