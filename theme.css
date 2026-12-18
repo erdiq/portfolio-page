@@ -237,3 +237,7 @@ body.light-mode .language-button.active {
     border-color: #7c9cff;
     background-color: #e4ebff;
 }
+
+body.light-mode #temperature-chart-title {
+    color: #222222;
+}
