@@ -1,1 +1,264 @@
+/* =========================
+   PROJEKTE
+========================= */
 
+.projects h2 {
+    font-size: 32px;
+
+    margin-bottom: 10px;
+}
+
+
+/* Einleitung */
+
+.projects-intro {
+    color: #aaaaaa;
+
+    line-height: 1.6;
+
+    margin-bottom: 35px;
+
+    max-width: 700px;
+}
+
+
+/* =========================
+   PROJEKT GRID
+========================= */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/* =========================
+   PROJEKT KARTE
+========================= */
+
+.project-card {
+    background-color: #22252b;
+
+    border: 1px solid #3e4b61;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+/* Hover */
+
+.project-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #7c9cff;
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================
+   PROJEKTBILD
+========================= */
+
+.project-image {
+    width: 100%;
+
+    height: 230px;
+
+    background-color: #181818;
+
+    overflow: hidden;
+}
+
+
+.project-image img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: 0.4s;
+}
+
+
+/* Bild beim Hover leicht vergrössern */
+
+.project-card:hover
+.project-image img {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   PROJEKT INHALT
+========================= */
+
+.project-content {
+    padding: 22px;
+}
+
+
+/* Projekttitel */
+
+.project-content h3 {
+    color: #ffffff;
+
+    font-size: 21px;
+
+    margin-bottom: 7px;
+}
+
+
+/* Kategorie */
+
+.project-category {
+    color: #7c9cff;
+
+    font-size: 13px;
+
+    margin-bottom: 13px;
+}
+
+
+/* Beschreibung */
+
+.project-description {
+    color: #aaaaaa;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   TECHNOLOGIEN
+========================= */
+
+.project-technologies {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+/* Einzelnes Technologie-Label */
+
+.project-tech {
+    padding: 6px 10px;
+
+    background-color: #1e1e1e;
+
+    border: 1px solid #3a3a3a;
+
+    border-radius: 20px;
+
+    color: #cccccc;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   KLICK-HINWEIS
+========================= */
+
+.project-open {
+    margin-top: 18px;
+
+    color: #8ab4ff;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .project-image {
+        height: 260px;
+    }
+
+}
+
+
+/* =========================
+   SMARTPHONE
+========================= */
+
+@media (max-width: 600px) {
+
+    .projects h2 {
+        font-size: 27px;
+    }
+
+
+    .projects-intro {
+        font-size: 14px;
+
+        margin-bottom: 25px;
+    }
+
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+
+    .project-image {
+        height: 200px;
+    }
+
+
+    .project-content {
+        padding: 18px;
+    }
+
+
+    .project-content h3 {
+        font-size: 19px;
+    }
+
+
+    .project-description {
+        font-size: 13px;
+    }
+
+
+    .project-tech {
+        font-size: 11px;
+
+        padding: 5px 9px;
+    }
+
+}
