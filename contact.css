@@ -131,6 +131,30 @@
 }
 
 
+/* Button während des Sendens */
+
+.contact-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* Statusmeldung */
+
+#form-status {
+    margin-top: 15px;
+
+    color: #cccccc;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
 /* =========================
    TABLET
 ========================= */
@@ -295,6 +319,179 @@
 
 
 /* =========================
+   D3 TEMPERATURDIAGRAMM
+========================= */
+
+.temperature-chart-section {
+    position: relative;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #3a3a3a;
+}
+
+
+/* Titel des Diagramms */
+
+#temperature-chart-title {
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+
+/* Lade- oder Fehlermeldung */
+
+.temperature-chart-status {
+    color: #aaaaaa;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+
+/* Diagramm-Container */
+
+.temperature-chart {
+    width: 100%;
+
+    min-height: 230px;
+
+    overflow: hidden;
+}
+
+
+/* SVG responsiv machen */
+
+.temperature-chart svg {
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    overflow: visible;
+}
+
+
+/* =========================
+   D3 ACHSEN
+========================= */
+
+.temperature-axis text {
+    fill: #aaaaaa;
+
+    font-size: 11px;
+}
+
+
+.temperature-axis path,
+.temperature-axis line {
+    stroke: #555555;
+}
+
+
+/* =========================
+   D3 HINTERGRUNDLINIEN
+========================= */
+
+.temperature-grid line {
+    stroke: #3a3a3a;
+
+    stroke-opacity: 0.7;
+
+    stroke-dasharray: 4 4;
+}
+
+
+/* =========================
+   D3 TEMPERATURLINIE
+========================= */
+
+.temperature-line {
+    filter: drop-shadow(
+        0 0 4px rgba(124, 156, 255, 0.35)
+    );
+}
+
+
+/* =========================
+   D3 DATENPUNKTE
+========================= */
+
+.temperature-point {
+    transition: 0.2s;
+}
+
+
+/* =========================
+   D3 TOOLTIP
+========================= */
+
+.temperature-tooltip {
+    display: none;
+
+    position: absolute;
+
+    z-index: 50;
+
+    min-width: 110px;
+
+    padding: 9px 12px;
+
+    background-color: #181818;
+
+    border: 1px solid #7c9cff;
+
+    border-radius: 8px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    pointer-events: none;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+
+.temperature-tooltip strong {
+    color: #8ab4ff;
+}
+
+
+/* =========================
+   D3 / OPEN-METEO HINWEIS
+========================= */
+
+.chart-credit {
+    margin-top: 10px;
+
+    margin-bottom: 0 !important;
+
+    text-align: center;
+
+    color: #777777 !important;
+
+    font-size: 11px;
+}
+
+
+.chart-credit span {
+    color: #8ab4ff;
+}
+
+
+/* =========================
    ÖV DATEN
 ========================= */
 
@@ -336,47 +533,6 @@
     margin-top: 5px;
 }
 
-
-/* =========================
-   SMARTPHONE
-========================= */
-
-@media (max-width: 600px) {
-
-    #map {
-        height: 250px;
-    }
-
-
-    .live-info {
-        margin-top: 35px;
-    }
-
-
-    .live-grid {
-        grid-template-columns: 1fr;
-
-        gap: 15px;
-    }
-
-
-    .live-card {
-        padding: 20px;
-
-        min-height: auto;
-    }
-
-
-    .live-card h4 {
-        font-size: 18px;
-    }
-
-
-    #weather-temperature {
-        font-size: 25px;
-    }
-
-}
 
 /* =========================
    PAGINATION
@@ -425,4 +581,77 @@
     color: #aaaaaa;
 
     font-size: 14px;
+}
+
+
+/* =========================
+   SMARTPHONE
+========================= */
+
+@media (max-width: 600px) {
+
+    #map {
+        height: 250px;
+    }
+
+
+    .live-info {
+        margin-top: 35px;
+    }
+
+
+    .live-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+
+    .live-card {
+        padding: 20px;
+
+        min-height: auto;
+    }
+
+
+    .live-card h4 {
+        font-size: 18px;
+    }
+
+
+    #weather-temperature {
+        font-size: 25px;
+    }
+
+
+    /* D3 Diagramm */
+
+    .temperature-chart-section {
+        margin-top: 20px;
+
+        padding-top: 18px;
+    }
+
+
+    .temperature-chart {
+        min-height: 200px;
+    }
+
+
+    #temperature-chart-title {
+        font-size: 14px;
+    }
+
+
+    .temperature-axis text {
+        font-size: 10px;
+    }
+
+
+    .temperature-tooltip {
+        font-size: 11px;
+
+        padding: 8px 10px;
+    }
+
 }
