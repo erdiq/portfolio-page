@@ -9,25 +9,77 @@ const projects = [
 
         title: "Looply",
 
-        category: "Web Application",
-
-        description:
-            "Looply ist ein digitales Projekt, das im Rahmen meiner Ausbildung entwickelt wurde.",
-
-        details:
-            "Looply ist eine Webanwendung, bei der der Fokus auf einer modernen und benutzerfreundlichen digitalen Lösung liegt. Im Projekt wurden verschiedene Bereiche der Webentwicklung miteinander kombiniert und praktisch umgesetzt.",
-
         image:
             "images/looply.png",
 
-        technologies: [
-            "HTML",
-            "CSS",
-            "JavaScript"
-        ],
-
         link:
-            "https://online-secondhand-7b02fb.pages.ti.bfh.ch/docs/"
+            "https://online-secondhand-7b02fb.pages.ti.bfh.ch/docs/",
+
+        technologies: {
+            de: [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+
+            en: [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+
+            fr: [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ]
+        },
+
+        translations: {
+
+            de: {
+
+                category:
+                    "Web Application",
+
+                description:
+                    "Looply ist ein digitales Projekt, das im Rahmen meiner Ausbildung entwickelt wurde.",
+
+                details:
+                    "Looply ist eine Webanwendung mit Fokus auf einer modernen und benutzerfreundlichen digitalen Lösung. Im Projekt wurden verschiedene Bereiche der Webentwicklung miteinander kombiniert und praktisch umgesetzt."
+
+            },
+
+
+            en: {
+
+                category:
+                    "Web Application",
+
+                description:
+                    "Looply is a digital project that was developed as part of my education.",
+
+                details:
+                    "Looply is a web application focused on providing a modern and user-friendly digital solution. The project combines different areas of web development and applies them in practice."
+
+            },
+
+
+            fr: {
+
+                category:
+                    "Application Web",
+
+                description:
+                    "Looply est un projet numérique développé dans le cadre de ma formation.",
+
+                details:
+                    "Looply est une application web axée sur une solution numérique moderne et facile à utiliser. Le projet combine différents domaines du développement web et les met en pratique."
+
+            }
+
+        }
+
     },
 
 
@@ -36,26 +88,82 @@ const projects = [
 
         title: "AquaCycle",
 
-        category: "Smart City / Umweltdaten",
-
-        description:
-            "AquaCycle ist ein intelligentes Regenwasser-Bewässerungssystem für Fussballplätze. Die Lösung verbindet Regenwassernutzung, Sensorik, Wetterdaten und digitale Steuerung, um Trinkwasserverbrauch und Betriebskosten zu reduzieren.",
-
-        details:
-            "AquaCycle nutzt Regenwasser für die Bewässerung von Fussballplätzen. Sensoren und Wetterdaten unterstützen dabei eine bedarfsgerechte Bewässerung. Über eine digitale Oberfläche können unter anderem Tankfüllstand, Steuerung und Statistiken dargestellt werden.",
-
         image:
             "images/aquacycle.png",
 
-        technologies: [
-            "Figma",
-            "IoT",
-            "Sensorik",
-            "Wetterdaten"
-        ],
-
         link:
-            "https://showroom-bcs.digisus-lab.ch/aqua-cycle-jeder-tropfen-zahlt-wir-zahlen-mit/"
+            "https://showroom-bcs.digisus-lab.ch/aqua-cycle-jeder-tropfen-zahlt-wir-zahlen-mit/",
+
+        technologies: {
+
+            de: [
+                "Figma",
+                "IoT",
+                "Sensorik",
+                "Wetterdaten"
+            ],
+
+            en: [
+                "Figma",
+                "IoT",
+                "Sensors",
+                "Weather Data"
+            ],
+
+            fr: [
+                "Figma",
+                "IoT",
+                "Capteurs",
+                "Données météo"
+            ]
+
+        },
+
+        translations: {
+
+            de: {
+
+                category:
+                    "Smart City / Umweltdaten",
+
+                description:
+                    "AquaCycle ist ein intelligentes Regenwasser-Bewässerungssystem für Fussballplätze. Die Lösung verbindet Regenwassernutzung, Sensorik, Wetterdaten und digitale Steuerung, um Trinkwasserverbrauch und Betriebskosten zu reduzieren.",
+
+                details:
+                    "AquaCycle nutzt Regenwasser für die Bewässerung von Fussballplätzen. Sensoren und Wetterdaten unterstützen dabei eine bedarfsgerechte Bewässerung. Über eine digitale Oberfläche können unter anderem Tankfüllstand, Steuerung und Statistiken dargestellt werden."
+
+            },
+
+
+            en: {
+
+                category:
+                    "Smart City / Environmental Data",
+
+                description:
+                    "AquaCycle is an intelligent rainwater irrigation system for football pitches. The solution combines rainwater usage, sensors, weather data and digital control to reduce drinking water consumption and operating costs.",
+
+                details:
+                    "AquaCycle uses rainwater to irrigate football pitches. Sensors and weather data support irrigation according to actual needs. A digital interface can display information such as the tank level, controls and statistics."
+
+            },
+
+
+            fr: {
+
+                category:
+                    "Smart City / Données environnementales",
+
+                description:
+                    "AquaCycle est un système intelligent d'irrigation à l'eau de pluie pour les terrains de football. La solution combine l'utilisation de l'eau de pluie, des capteurs, des données météorologiques et une commande numérique.",
+
+                details:
+                    "AquaCycle utilise l'eau de pluie pour irriguer les terrains de football. Les capteurs et les données météorologiques permettent une irrigation adaptée aux besoins. Une interface numérique permet notamment d'afficher le niveau du réservoir, les commandes et les statistiques."
+
+            }
+
+        }
+
     }
 
 ];
@@ -128,6 +236,50 @@ const modalProjectLink =
 
 
 /* =========================
+   AKTUELLE SPRACHE
+========================= */
+
+function getCurrentLanguage() {
+
+    return localStorage.getItem(
+        "language"
+    ) || "de";
+
+}
+
+
+
+/* =========================
+   MEHR ERFAHREN
+========================= */
+
+function getMoreText() {
+
+    const language =
+        getCurrentLanguage();
+
+
+    if (language === "en") {
+
+        return "Learn more →";
+
+    }
+
+
+    if (language === "fr") {
+
+        return "En savoir plus →";
+
+    }
+
+
+    return "Mehr erfahren →";
+
+}
+
+
+
+/* =========================
    PROJEKTKARTEN ERSTELLEN
 ========================= */
 
@@ -137,8 +289,23 @@ function displayProjects() {
         "";
 
 
+    const language =
+        getCurrentLanguage();
+
+
     projects.forEach(
         project => {
+
+
+            const projectText =
+                project.translations[language] ||
+                project.translations.de;
+
+
+            const projectTechnologies =
+                project.technologies[language] ||
+                project.technologies.de;
+
 
 
             /* =========================
@@ -239,7 +406,7 @@ function displayProjects() {
 
 
             category.textContent =
-                project.category;
+                projectText.category;
 
 
 
@@ -257,7 +424,7 @@ function displayProjects() {
 
 
             description.textContent =
-                project.description;
+                projectText.description;
 
 
 
@@ -276,7 +443,7 @@ function displayProjects() {
             );
 
 
-            project.technologies.forEach(
+            projectTechnologies.forEach(
                 technology => {
 
 
@@ -320,7 +487,7 @@ function displayProjects() {
 
 
             openText.textContent =
-                "Mehr erfahren →";
+                getMoreText();
 
 
 
@@ -392,6 +559,15 @@ function displayProjects() {
 
 
 /* =========================
+   AKTIVES PROJEKT
+========================= */
+
+let activeProjectId =
+    null;
+
+
+
+/* =========================
    PROJEKT ÖFFNEN
 ========================= */
 
@@ -406,12 +582,34 @@ function openProject(projectId) {
 
 
     if (!selectedProject) {
+
         return;
+
     }
 
 
+    activeProjectId =
+        projectId;
 
-    /* BILD */
+
+    const language =
+        getCurrentLanguage();
+
+
+    const projectText =
+        selectedProject.translations[language] ||
+        selectedProject.translations.de;
+
+
+    const projectTechnologies =
+        selectedProject.technologies[language] ||
+        selectedProject.technologies.de;
+
+
+
+    /* =========================
+       BILD
+    ========================= */
 
     modalProjectImage.src =
         selectedProject.image;
@@ -422,31 +620,39 @@ function openProject(projectId) {
 
 
 
-    /* KATEGORIE */
+    /* =========================
+       KATEGORIE
+    ========================= */
 
     modalProjectCategory.textContent =
-        selectedProject.category;
+        projectText.category;
 
 
 
-    /* TITEL */
+    /* =========================
+       TITEL
+    ========================= */
 
     modalProjectTitle.textContent =
         selectedProject.title;
 
 
 
-    /* BESCHREIBUNG */
+    /* =========================
+       BESCHREIBUNG
+    ========================= */
 
     modalProjectDescription.textContent =
-        selectedProject.description;
+        projectText.description;
 
 
 
-    /* DETAILS */
+    /* =========================
+       DETAILS
+    ========================= */
 
     modalProjectDetails.textContent =
-        selectedProject.details;
+        projectText.details;
 
 
 
@@ -458,7 +664,7 @@ function openProject(projectId) {
         "";
 
 
-    selectedProject.technologies.forEach(
+    projectTechnologies.forEach(
         technology => {
 
 
@@ -504,8 +710,6 @@ function openProject(projectId) {
     );
 
 
-    /* Hintergrund nicht scrollen */
-
     document.body.style.overflow =
         "hidden";
 
@@ -526,6 +730,10 @@ function closeProject() {
 
     document.body.style.overflow =
         "";
+
+
+    activeProjectId =
+        null;
 
 }
 
@@ -584,6 +792,44 @@ document.addEventListener(
         ) {
 
             closeProject();
+
+        }
+
+    }
+);
+
+
+
+/* =========================
+   SPRACHWECHSEL
+========================= */
+
+document.addEventListener(
+    "languageChanged",
+    function () {
+
+
+        /* Projektkarten übersetzen */
+
+        displayProjects();
+
+
+
+        /*
+            Falls ein Popup geöffnet ist,
+            wird auch dieses übersetzt.
+        */
+
+        if (
+            activeProjectId &&
+            projectModal.classList.contains(
+                "active"
+            )
+        ) {
+
+            openProject(
+                activeProjectId
+            );
 
         }
 
